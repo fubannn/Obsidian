@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "03_Projects/数模/26亚太杯/论文/99_修改建议2.md",
+                "file": "03_Projects/数模/26亚太杯/论文/00.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "99_修改建议2"
+              "title": "00"
             }
           }
         ]
@@ -218,9 +218,10 @@
   },
   "active": "e7a7b303c61786dc",
   "lastOpenFiles": [
-    "03_Projects/数模/26亚太杯/论文/99_修改建议.md",
     "03_Projects/数模/26亚太杯/论文/99_修改建议3.md",
     "03_Projects/数模/26亚太杯/论文/99_修改建议2.md",
+    "03_Projects/数模/26亚太杯/论文/论文全文定稿v3.0_五项补充实验版.tex",
+    "03_Projects/数模/26亚太杯/论文/99_修改建议.md",
     "03_Projects/数模/26亚太杯/论文/摘要v3.0.md",
     "03_Projects/数模/26亚太杯/论文/论文全文定稿v2.0_评阅修订版.tex",
     "03_Projects/数模/26亚太杯/论文/摘要v2.0.md",
@@ -248,12 +249,10 @@
     "20s主方案/tables/spectral_residual",
     "20s主方案/tables",
     "20s主方案",
-    "03_Projects/数模/26亚太杯/求解/问题3_图表选用清单.md",
     "03_Projects/数模/26亚太杯/建模/未确认 983048.crdownload",
     "tables",
     "03_Projects/数模/26亚太杯/求解/未确认 258790.crdownload",
     "03_Projects/数模/26亚太杯/求解/未确认 503441.crdownload",
-    "03_Projects/数模/26亚太杯/求解",
     "Pasted image 20261118170053.png",
     "未命名.canvas"
   ]
