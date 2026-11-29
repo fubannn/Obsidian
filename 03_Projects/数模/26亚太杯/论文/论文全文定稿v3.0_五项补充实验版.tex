@@ -473,7 +473,7 @@ $\text{CO}$ & $330$ & $3.247\sim 7.332$ & $7.038$ & $-0.338$ ($-2.297\sim -0.099
     \item \textbf{启动反比模型在全样本与训练范围内的留炉对照}：以 $2\text{ m}^3/\text{s}$ 两气合计越阈为例，将十炉全部纳入留一炉验证时，反比输运模型与训练炉中位数常时滞模型的留炉 RMSE 分别为 $2.74\text{ s}$ 和 $10.94\text{ s}$；若将评分限制在起始流量落入当折训练炉流量范围内的 $8$ 个常规炉次上，两模型的留炉 RMSE 则分别为 $2.77\text{ s}$ 和 $2.17\text{ s}$，模型排序随是否纳入外推高流量炉（附件 5）而改变。此外，在主时基运行期事件中，改用 $2\text{ s}$ 差分变化量虽使十炉正时滞通过事件数由水平序列的 $1$ 个（$\text{CO}$）增至 $6$ 个（$\text{CO}_2\ 2$ 个、$\text{CO}\ 4$ 个；外折留出炉由 $1$ 个增至 $9$ 个），但同一炉次内部同时跨越低档与高档的配对炉数为 $0$。因此，现有数据支持工况依赖的描述性时滞估计，常规主吹工况以 $36.5\sim 39.0\text{ s}$ 为代表参考值，高流量事件以 $24.50\text{ s}$（差分中位 $31.25\text{ s}$）为代表参考值。
 \end{enumerate}
 
-\enlargethispage{3\baselineskip}
+\enlargethispage{4\baselineskip}
 \subsubsection{模型检验}
 
 \textbf{（1）基于光谱预测误差的时滞互证}
@@ -537,7 +537,7 @@ $\text{CO}$ & \textbf{主吹代表时滞（$\tau = 38.0\text{ s}$）} & $\bm{15.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.50\textwidth]{figures/优化图/17.png}
+\includegraphics[width=0.85\textwidth]{figures/优化图/17.png}
 \caption{所比较的五档固定提前量下十炉共同点（$12\,246$ 点/气体）平均 MAE 与各档自身可用覆盖率变化曲线（面板 A：$\text{CO}_2$；面板 B：$\text{CO}$）}
 \label{fig:q3_lead_cov}
 \end{figure}
@@ -648,6 +648,7 @@ $\text{CO}$ & \textbf{共享耗氧 XGBoost + 1-SE 选权（最终采用）} & $\
     \item \textbf{分气体自适应光谱残差融合取得正向增益}：在 $\text{CO}_2$ 预测中，训练折内 1-SE 准则在 $9/10$ 个外折启用了宽波段与双色比光谱残差（选定权重 $\alpha_{\text{CO}_2} \in \{0.25, 0.50\}$），相较耗氧基线在 $7$ 个炉次上误差下降、$1$ 炉持平、$2$ 炉误差上升，使十炉平均 MAE 从 $1.690$ 降至 $1.643\text{ m}^3/\text{s}$，炉均 $R^2$ 从 $0.720$ 升至 $0.731$（合并 $R^2 = 0.827$），最差炉（附件 5）MAE 也从 $2.503$ 降至 $2.448\text{ m}^3/\text{s}$（按炉配对重抽样 MAE 降幅的 $95\%$ 区间为 $[-0.085, -0.004]\text{ m}^3/\text{s}$）。对 $\text{CO}$ 而言，1-SE 准则在全部 $10/10$ 个外折均将光谱权重选为 $0$，稳定守住耗氧基线性能。
 \end{enumerate}
 
+\enlargethispage{2\baselineskip}
 \textbf{（2）特征消融分析}
 
 为检验不同光谱特征构造方式及直接拼接与残差修正的差异，表 \ref{tab:q3_ablation} 与图 \ref{fig:q3_spec_res} 汇总了仅用光谱、特征直接拼接及不同波段残差方案在全部 10 个炉次上的同点结果。
@@ -679,7 +680,7 @@ $\text{CO}$ & \textbf{宽波段与双色比残差（1-SE 归零）} & $\bm{4.164
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.50\textwidth]{figures/优化图/22.png}
+\includegraphics[width=0.82\textwidth]{figures/优化图/22.png}
 \caption{宽波段与双色比光谱残差模型在十个留出炉上相对耗氧基线的逐炉 MAE 变化（面板 A：$\text{CO}_2$；面板 B：$\text{CO}$；零线以下表示误差下降）}
 \label{fig:q3_spec_res}
 \end{figure}
@@ -690,33 +691,35 @@ $\text{CO}$ & \textbf{宽波段与双色比残差（1-SE 归零）} & $\bm{4.164
     \item \textbf{$\text{CO}_2$ 与 $\text{CO}$ 在本数据集上的光谱增益差异与解释性假设}：在本批十炉实测数据上，模型结果直接支持的是宽波段与双色比光谱特征对 $\text{CO}_2$ 具有跨炉预测增益、而对 $\text{CO}$ 未提供稳定的额外跨炉增益（图 \ref{fig:q3_spec_res} 右中固定权重 $\alpha=0.50$ 使第 1--4 炉误差上升，故 1-SE 准则在 10 折均将 $\alpha_{\text{CO}}$ 归零）。一种合理的物理机理解释性假设是：$\text{CO}_2$ 主要关联于炉口与烟罩入口处的二次燃烧放热，同炉口火焰的可见-近红外谱形及双色温比耦合更直接；而 $\text{CO}$ 主要产自熔池内部碳氧反应，其宏观趋势已被耗氧特征高度解释（$R^2=0.892$）。
 \end{enumerate}
 
+\enlargethispage{4\baselineskip}
 \textbf{（3）模型融合策略对比与难例（附件 5）剖析}
 
 图 \ref{fig:q3_rep_heat4} 对比了居中代表炉次（附件 4，\texttt{6B03271}）与特殊难例炉次（附件 5，\texttt{6C02057}）在固定 $20\text{ s}$ 提前量下的全吹炼周期预测跟踪轨迹；图 \ref{fig:q3_group_aff} 对比了 \texttt{6B}/\texttt{6C} 批次等权分组融合、动态亲和度分组融合与全炉等权池化整体融合在全部 10 个留出炉上的逐炉误差变化。
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.55\textwidth]{figures/优化图/新图.png}
+\includegraphics[width=0.66\textwidth]{figures/优化图/新图.png}
 \caption{固定 $20\text{ s}$ 提前量下代表炉次（附件 4，面板 A、C）与特殊难例炉次（附件 5，面板 B、D）的 $\text{CO}_2$ 及 $\text{CO}$ 流量预测轨迹对比}
 \label{fig:q3_rep_heat4}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.50\textwidth]{figures/优化图/21.png}
+\includegraphics[width=0.72\textwidth]{figures/优化图/21.png}
 \caption{长波特征输入与 6B/6C 批次分组融合方案相对全炉耗氧基线的逐炉 MAE 变化（面板 A：$\text{CO}_2$；面板 B：$\text{CO}$）}
 \label{fig:q3_group_aff}
 \end{figure}
 
 为进一步量化单炉个体模型的跨炉迁移差异，我们在固定 $20\text{ s}$ 名义时钟下开展单炉训练、其余九炉测试的 $90$ 组有向跨炉迁移实验：单炉耗氧模型在同批次（\texttt{6B}$\to$\texttt{6B} 或 \texttt{6C}$\to$\texttt{6C}）炉次间的平均迁移 RMSE 为 $\text{CO}_2\ 3.343\text{ m}^3/\text{s}$、$\text{CO}\ 8.288\text{ m}^3/\text{s}$，而跨批次平均迁移 RMSE 升至 $3.619$ 和 $10.208\text{ m}^3/\text{s}$；若在留一炉测试中直接对“九个单炉专家预测取等权均值”或仅对“同批次单炉专家预测取等权均值”，在 $13\,046$ 个正式评分点上的 $\text{CO}_2/\text{CO}$ 炉均 MAE 分别为 $2.207/5.415\text{ m}^3/\text{s}$ 和 $2.222/5.293\text{ m}^3/\text{s}$，均显著落后于九炉样本等权池化训练的 $1.690/4.164\text{ m}^3/\text{s}$。同时，结合表 \ref{tab:q3_ablation}、附录表 \ref{tab:q3_per_heat} 与图 \ref{fig:q3_rep_heat4}、图 \ref{fig:q3_group_aff} 可知：按采集批次划分 \texttt{6B}（4 炉）与 \texttt{6C}（6 炉）分别池化训练子模型时，尽管动态亲和度分组融合（$\text{CO}_2$ MAE $1.811\text{ m}^3/\text{s}$）优于简单组等权分组融合（$1.857\text{ m}^3/\text{s}$），但两者在特殊工况附件 5 上的误差均大幅退化（图 \ref{fig:q3_group_aff} 中第 5 炉误差上升超 $1.2\text{ m}^3/\text{s}$，最差炉 MAE 达 $3.716\sim 4.197\text{ m}^3/\text{s}$），原因在于总样本仅 10 炉，拆分为小批次会削弱单组模型对边界工况的覆盖能力。采用炉次等权整体融合 + 1-SE 自适应残差校正后，模型在全部十炉上完成验证：其中常规 9 个炉次的 $\text{CO}_2$ 逐炉 $R^2$ 均在 $0.652\sim 0.960$ 之间（图 \ref{fig:q3_rep_heat4}A、C 中代表炉次 4 全程紧密贴合实测曲线），而附件 5 的 $\text{CO}_2$ 跨炉泛化最弱（最终 MAE 为 $2.448\text{ m}^3/\text{s}$，逐炉 $R^2$ 为 $-0.266$，即其平方误差高于以该炉自身观测均值为参照的水平）。由图 \ref{fig:q3_rep_heat4}B 可清晰定位其误差来源：附件 5 的名义记录跨度仅 $387.0\text{ s}$、反推吹氧流量约为其余九炉的 2 倍，其实测 $\text{CO}_2$ 在分析仪时间 $130\text{ s}$ 后即从 $19.5\text{ m}^3/\text{s}$ 提前回落至 $12\text{ m}^3/\text{s}$ 窄幅平台（主段观测方差极小），而由其余九个常规炉次训练出的模型在 $130\sim 220\text{ s}$ 区间仍按常规脱碳时间跨度给出了 $16\sim 19\text{ m}^3/\text{s}$ 的偏高平台预测，从而拉低了该炉的单炉 $R^2$；相比之下，附件 5 的 $\text{CO}$ 主要受累计净耗氧量驱动，预测曲线在爬升段与高位平台均能较好跟随实测轨迹（图 \ref{fig:q3_rep_heat4}D，逐炉 $R^2$ 达 $0.831$）。
 
-\enlargethispage{3\baselineskip}
+\enlargethispage{4\baselineskip}
 \subsubsection{模型检验}
 
 \textbf{（1）特殊工况敏感性检验}
 
 按发报时刻将吹炼全过程划分为前段（$0\sim 120\text{ s}$，$2\,400$ 点）、中段（$120\sim 360\text{ s}$，$4\,792$ 点）与后段（$360\text{ s}$ 以后，$5\,854$ 点）：$\text{CO}_2$ 在三段的炉均 MAE 依次为 $1.272, 2.016, 1.490\text{ m}^3/\text{s}$，$\text{CO}$ 依次为 $1.137, 5.382, 4.386\text{ m}^3/\text{s}$（在 8 炉 14 个供氧切换事件后的 $222$ 个局部窗口点上，两气体的炉均 MAE 为 $1.171$ 和 $0.202\text{ m}^3/\text{s}$）。针对特殊工况附件 5（\texttt{6C02057}），在其余 9 个常规炉次的 $12\,334$ 个共同原始观测点上对比三类训练情景：（a）主时基十炉标准训练；（b）从训练集中完全剔除附件 5 后九炉重训；（c）将附件 5 采样步长改为 $1.0\text{ s}$ 重建流量与配对标签后重训。结果显示，三种情景在相同九炉上的 $\text{CO}_2$ 平均 MAE 分别为 $1.599, 1.594, 1.655\text{ m}^3/\text{s}$（九炉平均 $R^2$ 为 $0.836, 0.833, 0.826$），$\text{CO}$ 平均 MAE 分别为 $4.171, 4.364, 4.328\text{ m}^3/\text{s}$（九炉平均 $R^2$ 为 $0.899, 0.890, 0.891$）。将附件 5 纳入主时基训练非但没有损害其余九炉的预测，反而在 $\text{CO}$ 上因补充了高耗氧边界样本，使其余九炉的平均 MAE 比剔除附件 5 时降低了 $0.192\text{ m}^3/\text{s}$。
 
+\enlargethispage{4\baselineskip}
 \textbf{（2）稀疏抽检回放实验}
 
 为评估利用实时预测模型降低烟气系统取样探头工作频次的可行性，我们以\textbf{共享耗氧 XGBoost 基线模型}为底模开展稀疏抽检在线校正回放实验：假设分析仪不进行每 $0.5\text{ s}$ 的连续采样，而是以周期 $\Delta T_s \in \{30\text{ s}, 60\text{ s}\}$ 间歇抽检（对应的计划取样频次较每 $0.5\text{ s}$ 连续采样分别降低 $98.3\%$ 和 $99.2\%$）。每当分析仪在时刻 $u_m$ 接收到一个有效非负抽检读数 $y_{k,g}(u_m)$，系统计算该时刻相对于底模预测的残差 $\delta_{k,g}(u_m) = y_{k,g}(u_m) - \widehat{y}^{\text{ox}}_{k,g}(u_m - L)$，并仅对 $u_m$ 到达之后新发出的实时预测施因果偏置校正：
@@ -752,7 +755,7 @@ $\text{CO}$ & $30\text{ s}$ 抽检+样本保持 & $1.67\%$ & $6.074$ & $10.170$ 
 
 
 \section{模型评价与推广}
-\enlargethispage{4\baselineskip}
+\enlargethispage{3\baselineskip}
 
 \subsection{模型的优点}
 \begin{enumerate}
@@ -771,7 +774,7 @@ $\text{CO}$ & $30\text{ s}$ 抽检+样本保持 & $1.67\%$ & $6.074$ & $10.170$ 
 本文建立的“分模态质量控制与守恒样条重构 $\rightarrow$ 多工况时滞辨识 $\rightarrow$ 因果分层残差融合与稀疏抽检校正”框架可直接推广至电弧炉炼钢尾气监测、高炉煤气成分在线预估、水泥回转窑及电站锅炉燃烧光谱与尾气协同控制等前端光学信号实时、后端分析仪长管路滞后的工业过程。
 %参考文献
 
-\begin{thebibliography}{9}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\enlargethispage{4\baselineskip}
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\enlargethispage{3\baselineskip}
 \bibitem{1} 温宏愿, 赵琦, 陈延如, 等. 基于炉口火焰光谱的转炉炼钢终点碳温软测量方法[J]. 光学学报, 2015, 35(7): 0730002.
 \bibitem{2} 贵永远, 王新华, 张立峰. 转炉炼钢炉口火焰光谱与炉气成分动态演变规律研究[J]. 钢铁, 2018, 53(4): 28-34.
 \bibitem{3} Ramsay J O. Monotone regression splines in action[J]. Statistical Science, 1988, 3(4): 425-441.
