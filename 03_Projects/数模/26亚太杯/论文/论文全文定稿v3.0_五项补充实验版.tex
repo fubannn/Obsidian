@@ -8,6 +8,7 @@
 \usepackage{url}
 \usepackage{subcaption}
 \usepackage{float}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
 
 % 紧凑排版参数设置（保持正常字号，压缩浮动体与列表的冗余空白）
 \setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
@@ -81,7 +82,7 @@ To address these three problems, we proceed in three steps based on the characte
 \section{Problem Analysis}
 
 \subsection{Analysis of Problem 1}
-Problem 1 requires removing outliers from discrete flame spectra across 10 heats (about $1\,400\text{ frames} \times 2\,047\text{ channels}$ at a $0.5\text{ s}$ step), building a continuous 2D time--wavelength reconstruction model, and plotting 3D continuous spectral surfaces. The central challenge is distinguishing single-channel impulse spikes from genuine narrow emission peaks of excited alkali metals such as potassium and sodium, which span only $1$ to $3$ channels and are easily flattened by wide smoothing windows or fixed thresholds. In addition, the raw spectra contain sensor-ceiling clipped readings at $65\,535$ and local recording breaks. We therefore deduplicate redundant wavelength pairs, mask ceiling readings as lower bounds, and split sequences at recording breaks. Exploiting the fact that true emission peaks exhibit adjacent-frame temporal persistence or same-frame shoulder transitions whereas random spikes are isolated in both time and wavelength, we filter isolated spikes using an adaptive intra-frame median absolute deviation (MAD) scale. Finally, we repair short gaps via local quadratic regression on physical wavelengths and construct nonnegative continuous spectral surfaces using piecewise bilinear interpolation over 2D grid cells.
+Problem 1 requires removing outliers from discrete flame spectra across 10 heats (about $1\,400$ frames $\times$ $2\,047$ channels at a $0.5\text{ s}$ step), building a continuous 2D time--wavelength reconstruction model, and plotting 3D continuous spectral surfaces. The central challenge is distinguishing single-channel impulse spikes from genuine narrow emission peaks of excited alkali metals such as potassium and sodium, which span only $1$ to $3$ channels and are easily flattened by wide smoothing windows or fixed thresholds. In addition, the raw spectra contain sensor-ceiling clipped readings at $65\,535$ and local recording breaks. We therefore deduplicate redundant wavelength pairs, mask ceiling readings as lower bounds, and split sequences at recording breaks. Exploiting the fact that true emission peaks exhibit adjacent-frame temporal persistence or same-frame shoulder transitions whereas random spikes are isolated in both time and wavelength, we filter isolated spikes using an adaptive intra-frame median absolute deviation (MAD) scale. Finally, we repair short gaps via local quadratic regression on physical wavelengths and construct nonnegative continuous spectral surfaces using piecewise bilinear interpolation over 2D grid cells.
 
 \subsection{Analysis of Problem 2}
 Problem 2 requires denoising and reconstructing continuous curves for cumulative oxygen consumption and instantaneous $\text{CO}_2$ and $\text{CO}$ volumetric flow rates across 10 heats, plotting six process curves over time, analyzing how the four flue-gas quantities relate to cumulative oxygen consumption, and estimating flue-gas delays across oxygen-lance flow ranges. Because the raw oxygen meter records discrete step updates in cumulative volume, direct numerical differentiation amplifies step noise and produces unphysical negative flows. We represent instantaneous lance flow as a nonnegative cubic B-spline, fit cumulative oxygen using its analytical integral basis with Huber loss, and apply the same spline reconstruction and analytical integration to both flue-gas channels to obtain six smooth curves simultaneously. Using cumulative oxygen consumption as a reaction-progress coordinate, we combine $20\text{ s}$ local gas-to-oxygen yield ratios with four net-oxygen progress quartiles to characterize oxygen-to-gas coupling across decarburization stages. Finally, because near-constant flow during steady main blowing can induce spurious cross-correlation peaks over full spans, we combine startup threshold crossing, detrended cross-correlation around in-run oxygen changes, and $150\text{ s}$ long-window cross-correlation with mismatched-window control thresholds to estimate effective delays across operating regimes and lance flow ranges.
@@ -102,34 +103,34 @@ Problem 3 requires combining the continuous models and delay estimates from Prob
 
 \section{Notations}
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{Primary notations and definitions}
 \label{tab:notations}
-\small\setlength{\tabcolsep}{3.5pt}
+\small\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{0.94}
 \begin{tabularx}{\textwidth}{c X c}
 \toprule
 Symbol & Definition and description & Unit \\
 \midrule
-$k, i, j$ & Heat index ($k=1,\dots,10$), time-frame index ($i=1,\dots,n_k$), and wavelength-channel index ($j=1,\dots,2047$) & -- \\
-$t_{ki}, \lambda_{kj}$ & Elapsed sampling time of frame $i$ in heat $k$ ($t_{ki} = 0.5(s_{ki} - s_{k1})$) and physical wavelength of channel $j$ & $\text{s},\; \text{nm}$ \\
-$X_{kij}, L_{ij}$ & Raw spectral radiation intensity at heat $k$, frame $i$, channel $j$ and reconstructed grid intensity after local regression & $\text{W/cm}^2$ \\
+$k, i, j$ & Heat ($1,\dots,10$), frame ($1,\dots,n_k$), and wavelength channel ($1,\dots,2047$) indices & -- \\
+$t_{ki}, \lambda_{kj}$ & Elapsed sampling time of frame $i$ in heat $k$ ($t_{ki} = 0.5(s_{ki} - s_{k1})$) and channel wavelength & $\text{s},\; \text{nm}$ \\
+$X_{kij}, L_{ij}$ & Raw spectral radiation intensity at $(k,i,j)$ and reconstructed grid intensity after local fit & $\text{W/cm}^2$ \\
 $r_{ij}, d_i$ & Intra-frame 5-channel local median residual and robust residual scale (MAD) of frame $i$ & $\text{W/cm}^2$ \\
-$c, w$ & Candidate outlier threshold multiplier (dimensionless) and local quadratic fitting window width (channels) & -- \\
-$S_k(t, \lambda)$ & Reconstructed continuous 3D spectral surface over the 2D time--wavelength domain for heat $k$ & $\text{W/cm}^2$ \\
+$c, w$ & Candidate outlier threshold multiplier and local quadratic fitting window width & -- \\
+$S_k(t, \lambda)$ & Reconstructed continuous 3D spectral surface over the 2D time--wavelength domain & $\text{W/cm}^2$ \\
 $g \in \{\text{CO}_2, \text{CO}\}$ & Index of the two carbon-oxide flue-gas channels measured by the Raman analyzer & -- \\
-$s, u$ & Converter-mouth reaction source time $s$ and flue-gas analyzer arrival time $u$ on the shared clock axis & $\text{s}$ \\
-$V_i, \widehat{V}(t)$ & Raw cumulative oxygen consumption reading at frame $i$ and reconstructed continuous cumulative oxygen curve & $\text{m}^3$ \\
-$q^{\text{off}}(t), q^{\text{on}}(s)$ & Offline inverted instantaneous lance oxygen flow and online lance flow estimated over a trailing $10\text{ s}$ window & $\text{m}^3/\text{s}$ \\
-$y_{ig}, \widehat{y}_g(u)$ & Raw instantaneous volumetric flow reading of gas $g$ and reconstructed continuous volumetric flow curve & $\text{m}^3/\text{s}$ \\
-$E_g^{\text{obs}}(u)$ & Cumulative observed emission volume of gas $g$ over valid recording intervals via analytical spline integration & $\text{m}^3$ \\
-$B_m(t), I_m(t)$ & Cubic B-spline basis functions with $10\text{ s}$ knot spacing and their analytical antiderivative basis functions & -- \\
-$\tau_g(q)$ & Effective response delay of gas channel $g$ relative to converter-mouth reactions at lance flow rate $q$ & $\text{s}$ \\
-$L, a(s)$ & Forecast lead time and target analyzer prediction timestamp corresponding to source time $s$ ($a(s) = s + L$) & $\text{s}$ \\
-$\bm{z}^{\text{ox}}_k(s), \bm{z}^{\text{sp}}_k(s)$ & 3D online oxygen process feature vector and 48D dynamic broadband and two-color spectral feature vector at time $s$ & -- \\
-$\widehat{y}^{\text{ox}}_{k,g}(s), \widehat{r}_{k,g}(s)$ & Shared oxygen XGBoost baseline prediction for gas $g$ and rank-2 PLS spectral residual prediction & $\text{m}^3/\text{s}$ \\
-$\alpha_g, \widehat{y}_{k,g}(s)$ & Spectral residual fusion weight selected by the inner 1-SE rule and final nonnegative fused flow prediction & --, $\text{m}^3/\text{s}$ \\
-$\gamma_{\text{6B}}(s), \rho$ & Oxygen-state affinity weight for batch \texttt{6B} and pooled-to-group shrinkage coefficient in 6B/6C batch fusion & -- \\
+$s, u$ & Converter-mouth reaction source time $s$ and analyzer arrival time $u$ on the shared clock & $\text{s}$ \\
+$V_i, \widehat{V}(t)$ & Raw cumulative oxygen consumption reading at frame $i$ and reconstructed curve & $\text{m}^3$ \\
+$q^{\text{off}}(t), q^{\text{on}}(s)$ & Offline inverted instantaneous lance oxygen flow and online trailing $10\text{ s}$ lance flow & $\text{m}^3/\text{s}$ \\
+$y_{ig}, \widehat{y}_g(u)$ & Raw instantaneous volumetric flow reading of gas $g$ and reconstructed flow curve & $\text{m}^3/\text{s}$ \\
+$E_g^{\text{obs}}(u)$ & Cumulative observed emission volume of gas $g$ over valid intervals via spline integral & $\text{m}^3$ \\
+$B_m(t), I_m(t)$ & Cubic B-spline basis functions ($10\text{ s}$ knot spacing) and analytical antiderivative bases & -- \\
+$\tau_g(q)$ & Effective response delay of gas channel $g$ relative to mouth reactions at lance flow $q$ & $\text{s}$ \\
+$L, a(s)$ & Forecast lead time and target analyzer prediction timestamp for source time $s$ ($a(s) = s + L$) & $\text{s}$ \\
+$\bm{z}^{\text{ox}}_k(s), \bm{z}^{\text{sp}}_k(s)$ & 3D online oxygen process feature vector and 48D dynamic broadband/two-color vector & -- \\
+$\widehat{y}^{\text{ox}}_{k,g}(s), \widehat{r}_{k,g}(s)$ & Shared oxygen XGBoost baseline prediction and rank-2 PLS spectral residual prediction & $\text{m}^3/\text{s}$ \\
+$\alpha_g, \widehat{y}_{k,g}(s)$ & Spectral residual weight selected by the inner 1-SE rule and final fused flow prediction & --, $\text{m}^3/\text{s}$ \\
+$\gamma_{\text{6B}}(s), \rho$ & Oxygen-state affinity weight for batch \texttt{6B} and pooled-to-group shrinkage factor & -- \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -142,7 +143,7 @@ $\gamma_{\text{6B}}(s), \rho$ & Oxygen-state affinity weight for batch \texttt{6
 \subsubsection{Data Preprocessing}
 We check all $13\,589$ raw spectral frames in Attachments 1 to 10 and address three types of issues before regression. Below, we consider one heat and omit its index $k$.
 \begin{enumerate}
-    \item \textbf{Wavelength grids and duplicate channels.} Batch 1 (Attachments 1 to 4, \texttt{6B03205} to \texttt{6B03271}) spans $340.535$ to $1027.963\,\mathrm{nm}$. Batch 2 (Attachments 5 to 10, \texttt{6C02057} to \texttt{6C02108}) spans $339.390$ to $1023.303\,\mathrm{nm}$. Channel spacing varies gradually from $0.285$ to $0.377\,\mathrm{nm}$ within each heat, so regression uses the header wavelengths. Across the ten heats, 26 adjacent channel pairs match in every frame of their respective heats. To avoid double counting in least squares fitting and scale estimation, we set $\omega_\ell=1$ for one column per duplicate group and $\omega_\ell=0$ for the rest.
+    \item \textbf{Wavelength grids and duplicate channels.} Batch 1 (Attachments 1--4, \texttt{6B03205}--\texttt{6B03271}) spans $340.535$ to $1027.963\,\mathrm{nm}$. Batch 2 (Attachments 5 to 10, \texttt{6C02057} to \texttt{6C02108}) spans $339.390$ to $1023.303\,\mathrm{nm}$. Channel spacing varies gradually from $0.285$ to $0.377\,\mathrm{nm}$ within each heat, so regression uses the header wavelengths. Across the ten heats, 26 adjacent channel pairs match in every frame of their respective heats. To avoid double counting in least squares fitting and scale estimation, we set $\omega_\ell=1$ for one column per duplicate group and $\omega_\ell=0$ for the rest.
     \item \textbf{Flagging clipped readings.} Attachments 2, 4, and 5 to 10 contain $14\,805$ readings at the 16-bit limit of $65\,535$. Attachments 6 and 5 account for $5\,805$ readings in 40 frames and $4\,168$ in 12 frames, respectively. The longest clipped band spans 915 channels. In frame 171 of Attachment 5, the readings at $714.667$, $715.002$, and $715.337\,\mathrm{nm}$ are $65\,187$, $65\,535$, and $65\,341$, respectively. Interpolating between the two unclipped readings gives $65\,264$, below the known lower bound. We flag readings at the limit as potentially clipped, exclude them as regression anchors, and keep them only as lower bounds in the quality records.
     \item \textbf{Splitting records at sampling gaps.} The spectra, oxygen records, and gas flows reveal breaks between records 752 and 753 in Attachment 5 ($375.5$ to $376.0\,\mathrm{s}$) and records 1435 and 1436 in Attachment 7 ($717.0$ to $717.5\,\mathrm{s}$). In one nominal $0.5\,\mathrm{s}$ step, cumulative oxygen consumption rises from $3393.75$ to $3448.66\,\mathrm{m}^3$ ($+54.91$) and from $3405.98$ to $3436.20\,\mathrm{m}^3$ ($+30.22$), respectively. The paired $\mathrm{CO}_2$ and $\mathrm{CO}$ flow rates fall from $(13.32,30.37)$ to $(0.63,0.51)$ and from $(12.40,33.09)$ to $(0.30,0.52)$ in $\mathrm{m}^3/\mathrm{s}$. These jumps and abrupt spectral shifts indicate unrecorded sampling gaps. We split each record at its break and perform frame checks and time interpolation within each segment.
 \end{enumerate}
@@ -165,9 +166,9 @@ We combine the two checks to classify each candidate $(i,j)$.
 \begin{equation}
 	\text{Decision}(i,j) =
 	\begin{cases}
-		\text{Keep (true narrow peak)}, & \text{either type of support is present}, \\
-		\text{Remove (confirmed isolated outlier)}, & \text{no support and all neighbors are valid}, \\
-		\text{Keep and flag for review}, & \text{at a boundary or near clipped or missing values}.
+		\text{Keep (true narrow peak)}, & \text{either support is present}, \\
+		\text{Remove (confirmed outlier)}, & \text{no support, valid neighbors}, \\
+		\text{Keep and flag for review}, & \text{at boundary / near clipped or missing}.
 	\end{cases}
 	\label{eq:q1_decision}
 \end{equation}
@@ -201,16 +202,16 @@ We use separate \textbf{tuning} and \textbf{reporting} sets at the start, middle
 	\caption{Tuning results for threshold multiplier $c$ and window width $w$}
 	\label{tab:q1_tuning}
 	\small\setlength{\tabcolsep}{4pt}
-	\begin{tabular}{cccccc}
+	\begin{tabularx}{\textwidth}{Y Y Y Y Y Y}
 		\toprule
-		Threshold multiplier $c$ & Window width $w$ & Heats evaluated & Tuning MAE ($\text{W/cm}^2$) & Protected peaks wrongly removed / total & Median peak area deviation \\
+		Threshold multiplier $c$ & Window width $w$ & Heats evaluated & Tuning MAE ($\text{W/cm}^2$) & Protected peaks removed / total & Median peak area deviation \\
 		\midrule
 		$6$ & $5$ & $10$ & $101.44$ & $2 / 1199$ & $2.75$ \\
 		$6$ & $7$ & $10$ & $110.96$ & $2 / 1199$ & $7.07$ \\
 		$\bm{8}$ & $\bm{5}$ & $\bm{10}$ & $\bm{101.44}$ & $\bm{0 / 1199}$ & $\bm{2.74}$ \\
 		$8$ & $7$ & $10$ & $111.06$ & $0 / 1199$ & $7.04$ \\
 		\bottomrule
-	\end{tabular}
+	\end{tabularx}
 \end{table}
 
 \textbf{(2) Results of outlier removal and peak preservation}
@@ -222,22 +223,22 @@ With $c=8$ and $w=5$, we remove $16\,486$ isolated outliers across ten heats ($0
 	\caption{Spectral data size, outlier removal, and reconstruction statistics for ten heats}
 	\label{tab:q1_summary}
 	\small\setlength{\tabcolsep}{3.5pt}
-	\begin{tabular}{lcccccc}
+	\begin{tabularx}{\textwidth}{l Y Y Y Y Y Y}
 		\toprule
-		Heat (Attachment) & Frames & Span (s) & Suspected clipped points & Outliers removed & Points imputed & Max. intensity ($\text{W/cm}^2$) \\
+		Heat (Attachment) & Frames & Span (s) & Suspected clipped pts & Outliers removed & Points imputed & Max. unclipped ($\text{W/cm}^2$) \\
 		\midrule
-		\texttt{6B03205} (Attachment 1) & $1\,479$ & $739.0$ & $0$ & $550$ & $548$ & $62\,239$ \\
-		\texttt{6B03206} (Attachment 2) & $1\,311$ & $655.0$ & $13$ & $1\,481$ & $1\,479$ & $65\,081$ \\
-		\texttt{6B03270} (Attachment 3) & $1\,413$ & $706.0$ & $0$ & $1\,000$ & $996$ & $61\,531$ \\
-		\texttt{6B03271} (Attachment 4) & $1\,420$ & $709.5$ & $10$ & $1\,358$ & $1\,354$ & $65\,323$ \\
-		\texttt{6C02057} (Attachment 5) & $775$ & $387.0$ & $4\,168$ & $1\,458$ & $1\,452$ & $65\,533$ \\
-		\texttt{6C02058} (Attachment 6) & $1\,343$ & $671.0$ & $5\,805$ & $1\,458$ & $1\,446$ & $65\,579$ \\
-		\texttt{6C02059} (Attachment 7) & $1\,555$ & $777.0$ & $100$ & $2\,288$ & $2\,277$ & $65\,485$ \\
-		\texttt{6C02060} (Attachment 8) & $1\,373$ & $686.0$ & $326$ & $1\,945$ & $1\,941$ & $65\,546$ \\
-		\texttt{6C02107} (Attachment 9) & $1\,459$ & $729.0$ & $2\,110$ & $2\,420$ & $2\,402$ & $65\,533$ \\
-		\texttt{6C02108} (Attachment 10) & $1\,461$ & $730.0$ & $2\,273$ & $2\,528$ & $2\,512$ & $65\,530$ \\
+		\texttt{6B03205} (Att. 1) & $1\,479$ & $739.0$ & $0$ & $550$ & $548$ & $62\,239$ \\
+		\texttt{6B03206} (Att. 2) & $1\,311$ & $655.0$ & $13$ & $1\,481$ & $1\,479$ & $65\,081$ \\
+		\texttt{6B03270} (Att. 3) & $1\,413$ & $706.0$ & $0$ & $1\,000$ & $996$ & $61\,531$ \\
+		\texttt{6B03271} (Att. 4) & $1\,420$ & $709.5$ & $10$ & $1\,358$ & $1\,354$ & $65\,323$ \\
+		\texttt{6C02057} (Att. 5) & $775$ & $387.0$ & $4\,168$ & $1\,458$ & $1\,452$ & $65\,533$ \\
+		\texttt{6C02058} (Att. 6) & $1\,343$ & $671.0$ & $5\,805$ & $1\,458$ & $1\,446$ & $65\,579$ \\
+		\texttt{6C02059} (Att. 7) & $1\,555$ & $777.0$ & $100$ & $2\,288$ & $2\,277$ & $65\,485$ \\
+		\texttt{6C02060} (Att. 8) & $1\,373$ & $686.0$ & $326$ & $1\,945$ & $1\,941$ & $65\,546$ \\
+		\texttt{6C02107} (Att. 9) & $1\,459$ & $729.0$ & $2\,110$ & $2\,420$ & $2\,402$ & $65\,533$ \\
+		\texttt{6C02108} (Att. 10) & $1\,461$ & $730.0$ & $2\,273$ & $2\,528$ & $2\,512$ & $65\,530$ \\
 		\bottomrule
-	\end{tabular}
+	\end{tabularx}
 \end{table}
 
 \begin{figure}[htbp]
@@ -327,11 +328,11 @@ Table \ref{tab:q2_summary} summarizes the effective coverage, cumulative oxygen 
 \centering
 \caption{Effective coverage duration, cumulative oxygen consumption, and cumulative flue-gas emissions over valid intervals for all 10 heats}
 \label{tab:q2_summary}
-\footnotesize\setlength{\tabcolsep}{3.0pt}
-\begin{tabular}{lcccccc}
+\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{l Y Y Y Y Y Y}
 \toprule
-Heat (Attachment) & Total span & Valid gas & End-to-start $\text{O}_2$ & Within-segment & Cumulative $\text{CO}_2$ & Cumulative $\text{CO}$ \\
- & (s) & duration (s) & meter diff. ($\text{m}^3$) & net $\text{O}_2$ ($\text{m}^3$) & ($\text{m}^3$) & ($\text{m}^3$) \\
+Heat (Attachment) & Total span (s) & Valid gas span (s) & End-to-start $\text{O}_2$ ($\text{m}^3$) & Within-seg. net $\text{O}_2$ ($\text{m}^3$) & Cumulative $\text{CO}_2$ ($\text{m}^3$) & Cumulative $\text{CO}$ ($\text{m}^3$) \\
+% single header row
 \midrule
 \texttt{6B03205} (Att. 1) & $739.0$ & $739.0$ & $3\,391.33$ & $3\,391.33$ & $9\,345.0$ & $24\,869.8$ \\
 \texttt{6B03206} (Att. 2) & $655.0$ & $655.0$ & $3\,319.06$ & $3\,319.06$ & $9\,633.1$ & $16\,982.1$ \\
@@ -344,7 +345,7 @@ Heat (Attachment) & Total span & Valid gas & End-to-start $\text{O}_2$ & Within-
 \texttt{6C02107} (Att. 9) & $729.0$ & $729.0$ & $3\,405.00$ & $3\,405.00$ & $10\,989.4$ & $21\,410.9$ \\
 \texttt{6C02108} (Att. 10) & $730.0$ & $730.0$ & $3\,487.91$ & $3\,487.91$ & $10\,353.8$ & $19\,307.3$ \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 \begin{figure}[htbp]
@@ -392,23 +393,23 @@ Figure \ref{fig:q2_ox_vs_gas} plots the four flue-gas metrics against reconstruc
 \centering
 \caption{Local $20\text{ s}$ window gas-to-oxygen yield ratios and progress-adjusted regression results}
 \label{tab:q2_coupling}
-\footnotesize\setlength{\tabcolsep}{3.0pt}
-\begin{tabular}{cccccc}
+\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{c c c c Y Y}
 \toprule
-Gas & $20\text{ s}$ & Full-span $\Delta E / \Delta V$ & Median local & $\beta_g$ (leave-one- & RMSE, progress only / \\
-channel & windows & range & $\Delta E / \Delta V$ & heat range) & progress + mean $\text{O}_2$ flow ($\text{m}^3/\text{s}$) \\
+Gas & $20\text{ s}$ & Full-span & Median local & $\beta_g$ (leave-one- & RMSE: progress only / \\
+channel & windows & $\Delta E / \Delta V$ & $\Delta E / \Delta V$ & heat range) & + mean $\text{O}_2$ flow ($\text{m}^3/\text{s}$) \\
 \midrule
 $\text{CO}_2$ & $330$ & $1.423$ to $3.226$ & $2.787$ & $+1.015$ ($0.854$ to $2.644$) & $4.132 \;/\; 4.006$ \\
 $\text{CO}$ & $330$ & $3.247$ to $7.332$ & $7.038$ & $-0.338$ ($-2.297$ to $-0.099$) & $7.044 \;/\; 7.036$ \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \par\vspace{2pt}\footnotesize\textit{Note.} Yield ratios $\Delta E / \Delta V$ are in $\text{m}^3$ gas per $\text{m}^3$ $\text{O}_2$.
 \end{table}
 
 Three findings follow from Figures \ref{fig:q2_ox_vs_gas} and \ref{fig:q2_co_share} and Table \ref{tab:q2_coupling}.
 \begin{enumerate}
     \item \textbf{Cumulative Oxygen as a Unified Reaction-Progress Indicator.} Attachment 5 (dark red), which diverges sharply in Time (s) (Figure \ref{fig:q2_six_curves}B and C), shows peak and turning-point positions that align closely with the other nine heats once plotted against Cumulative oxygen (Figure \ref{fig:q2_ox_vs_gas}A and B). $\text{CO}_2$ rises steeply at $200$ to $400\text{ m}^3$ and peaks at $600$ to $1\,000\text{ m}^3$, whereas $\text{CO}$ climbs past $800$ to $1\,200\text{ m}^3$, holds a high decarburization plateau over $1\,500$ to $3\,000\text{ m}^3$, and declines above $3\,100\text{ m}^3$. Across the jointly valid domain, the net-oxygen turning points at $\text{CO}_2$ peak flow fall between $495$ and $988\text{ m}^3$ (median $826\text{ m}^3$, or $14.6\%$ to $28.9\%$ of total valid net oxygen). Within the peak segment, the Spearman rank correlation between $\text{CO}_2$ flow and cumulative oxygen is $\rho \in [0.979, 1.000]$ before the peak and $\rho \in [-0.914, -0.244]$ after the peak, compared with only $\rho \in [-0.198, 0.077]$ over the unsegmented full span. This rise-and-fall turning behavior confirms cumulative oxygen as a consistent cross-heat stage coordinate.
-    \item \textbf{Four-Stage Composition Shift.} In Figure \ref{fig:q2_co_share}, as Cumulative oxygen progress moves from $0$--$25\%$ to $25$--$50\%$, the ten-heat mean $\text{CO}$ share jumps from $22.8\%$ to $64.4\%$ (a rise of $41.6$ percentage points), and then reaches $75.6\%$ and $77.5\%$ in the last two stages ($21.6\%, 63.4\%, 75.5\%, 77.7\%$ without heat 5). This reflects the transition from early silicon-manganese oxidation and post-combustion to high-temperature decarburization ($\text{C}+\text{O} \to \text{CO}\uparrow$).
+    \item \textbf{Four-Stage Composition Shift.} In Figure \ref{fig:q2_co_share}, as Cumulative oxygen progress moves from $0$--$25\%$ to $25$--$50\%$, the ten-heat mean $\text{CO}$ share jumps from $22.8\%$ to $64.4\%$ (a rise of $41.6$ percentage points), and then reaches $75.6\%$ and $77.5\%$ in the last two stages ($21.6\%$, $63.4\%$, $75.5\%$, and $77.7\%$ without heat 5). This reflects the transition from early silicon-manganese oxidation and post-combustion to high-temperature decarburization ($\text{C}+\text{O} \to \text{CO}\uparrow$).
     \item \textbf{Local Ratios and Progress-Adjusted Effect.} Above $1\,000\text{ m}^3$ of cumulative oxygen, cumulative emissions grow nearly linearly with cumulative oxygen (Figure \ref{fig:q2_ox_vs_gas}C and D), with median $20\text{ s}$ ratios of $2.787\text{ m}^3/\text{m}^3$ for $\text{CO}_2$ and $7.038\text{ m}^3/\text{m}^3$ for $\text{CO}$ (full-span secant ranges $1.423$ to $3.226$ and $3.247$ to $7.332\text{ m}^3/\text{m}^3$, Table \ref{tab:q2_coupling}). After removing quadratic time progress via Eq. \eqref{eq:q2_ratio_reg}, adding window mean oxygen flow reduces residual RMSE only slightly from $4.132$ and $7.044\text{ m}^3/\text{s}$ to $4.006$ and $7.036\text{ m}^3/\text{s}$ (within the narrow common flow range, local slopes are sensitive to heat removal and clock choice). Thus, macro linear co-growth during steady main blowing is driven primarily by cumulative reaction progress.
 \end{enumerate}
 
@@ -485,11 +486,11 @@ To verify the alignment value of the representative lags ($24.5\text{ s}$ high-f
 \centering
 \caption{Leave-one-heat-out spectral prediction comparison across four alignment clocks on identical raw analyzer observations}
 \label{tab:q2_clock_comp}
-\footnotesize\setlength{\tabcolsep}{3.0pt}
-\begin{tabular}{clcccc}
+\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{c X c c c c}
 \toprule
-Channel & Alignment clock & MAE on common & MAE change & Improved & Valid \\
- & & obs. ($\text{m}^3/\text{s}$) & vs. sync. & heats & coverage \\
+Channel & Alignment clock & Common MAE & MAE change & Improved & Valid \\
+ & & ($\text{m}^3/\text{s}$) & vs. sync. & heats & coverage \\
 \midrule
 $\text{CO}_2$ & Zero-lag synchronous ($\tau = 0\text{ s}$) & $3.5115$ & $0.00\%$ & -- & $99.54\%$ \\
 $\text{CO}_2$ & Conservative fold fallback (mean lead $6.85\text{ s}$) & $3.5149$ & $+0.10\%$ & $4/10$ & $98.03\%$ \\
@@ -501,7 +502,7 @@ $\text{CO}$ & Conservative fold fallback (mean lead $0.00\text{ s}$) & $15.8295$
 $\text{CO}$ & \textbf{High-flow event lag ($\tau = 24.5\text{ s}$)} & $\bm{15.4328}$ & $\bm{-2.51\%}$ & $\bm{9/10}$ & $\bm{95.75\%}$ \\
 $\text{CO}$ & \textbf{Main-blow reference lag ($\tau = 38.0\text{ s}$)} & $\bm{15.2139}$ & $\bm{-3.89\%}$ & $\bm{10/10}$ & $\bm{93.67\%}$ \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \par\vspace{2pt}\footnotesize\textit{Note.} MAE is evaluated on valid observations shared by all four clocks, while valid coverage is computed from each clock's own scorable observations.
 \end{table}
 
@@ -573,9 +574,9 @@ In Table \ref{tab:q3_lead_clock}, as $L$ increases from $20\text{ s}$ to $60\tex
 At each prediction time $s$, we extract causal online features from the oxygen meter and mouth spectrum.
 \begin{enumerate}
     \item \textbf{Online Oxygen Features $\bm{z}^{\text{ox}}_k(s)$.} A three-dimensional vector consisting of elapsed time since start of recording $s - s_{k,\text{start}}$, cumulative net oxygen within the current continuous segment $V_k(s) - V_k(s_{k,r,\text{start}})$, and the past $10\text{ s}$ mean oxygen flow $\bar{q}^{\text{on}}_{10}(s) = (V_k(s) - V_k(s - 10))/10$, with both endpoints required to lie in the same continuous segment.
-    \item \textbf{Drift-Resistant Broadband and Two-Color Spectral Features $\bm{z}^{\text{sp}}_k(s)$.} To remove native wavelength grid differences between batches \texttt{6B} and \texttt{6C} and absolute intensity drift, we partition the common physical range $[341, 1023]\text{ nm}$ into 10 broadbands with edges at $341, 390, 450, 520, 585, 595, 660, 760, 775, 900$, and $1023\text{ nm}$ (where $[585, 595]\text{ nm}$ and $[760, 775]\text{ nm}$ cover the $\text{Na}$ and $\text{K}$ lines). We exclude clipped readings and redundant wavelength channels when computing band features. If a band has at least $50\%$ valid wavelength width, we compute its width-weighted integral $E_{k,b}(s) = W_b \big(\sum_{j \in \mathcal{V}_{k,b}(s)} X_{k,j}(s)\Delta\lambda_j\big) \allowbreak / \sum_{j \in \mathcal{V}_{k,b}(s)} \Delta\lambda_j$ and normalize across the 10 bands within each frame. We also compute two logarithmic two-color ratios from mean valid intensity $\bar{I}_k(\lambda, s)$ in $\pm 2\text{ nm}$ windows around $850/650\text{ nm}$ and $700/500\text{ nm}$
+    \item \textbf{Drift-Resistant Broadband and Two-Color Spectral Features $\bm{z}^{\text{sp}}_k(s)$.} To remove native wavelength grid differences between batches \texttt{6B} and \texttt{6C} and absolute intensity drift, we partition the common physical range $[341, 1023]\text{ nm}$ into 10 broadbands with edges at $341$, $390$, $450$, $520$, $585$, $595$, $660$, $760$, $775$, $900$, and $1023\text{ nm}$ (where $[585, 595]\text{ nm}$ and $[760, 775]\text{ nm}$ cover the $\text{Na}$ and $\text{K}$ lines). We exclude clipped readings and redundant wavelength channels when computing band features. If a band has at least $50\%$ valid wavelength width, we compute its width-weighted integral $E_{k,b}(s)$ (scaled by $W_b / \sum_{j \in \mathcal{V}_{k,b}(s)} \Delta\lambda_j$) and normalize across the 10 bands within each frame. We also compute two logarithmic two-color ratios from mean valid intensity $\bar{I}_k(\lambda, s)$ in $\pm 2\text{ nm}$ windows around $850/650\text{ nm}$ and $700/500\text{ nm}$
     \begin{equation}
-    \widetilde{E}_{k,b}(s) = \frac{E_{k,b}(s)}{\sum_{b'=1}^{10} E_{k,b'}(s) + \epsilon}, \quad C^{(1)}_k(s) = \ln\frac{1 + \bar{I}_k(850, s)}{1 + \bar{I}_k(650, s)}, \quad C^{(2)}_k(s) = \ln\frac{1 + \bar{I}_k(700, s)}{1 + \bar{I}_k(500, s)}.
+    \widetilde{E}_{k,b}(s) = \frac{E_{k,b}(s)}{\sum_{b'=1}^{10} E_{k,b'}(s) + \epsilon}, \; C^{(1)}_k(s) = \ln\frac{1 + \bar{I}_k(850, s)}{1 + \bar{I}_k(650, s)}, \; C^{(2)}_k(s) = \ln\frac{1 + \bar{I}_k(700, s)}{1 + \bar{I}_k(500, s)}.
     \label{eq:q3_band_energy}
     \end{equation}
     Combining these 10 normalized band shares and 2 two-color ratios forms a 12-dimensional frame vector $\bm{\phi}_k(s)$. Adding its backward difference $\bm{\phi}_k(s) - \bm{\phi}_k(s - 0.5)$ and causal exponentially weighted moving averages (EWMA) with $3\text{ s}$ and $12\text{ s}$ half-lives produces a $48$-dimensional dynamic spectral feature vector $\bm{z}^{\text{sp}}_k(s)$.
@@ -610,7 +611,7 @@ We choose the smallest $\alpha$ satisfying $\bar{\Delta}(\alpha) \le \text{SE}(\
 
 Because Attachments 1 to 4 belong to batch \texttt{6B} ($\mathcal{G}_{\text{6B}}$) and Attachments 5 to 10 belong to batch \texttt{6C} ($\mathcal{G}_{\text{6C}}$), we compare the pooled model $\widehat{y}^{\text{pool}}_{k,g}(s)$ with batch-grouped shrinkage models built from separate batch models $\widehat{y}^{\text{6B}}_{g}(s)$ and $\widehat{y}^{\text{6C}}_{g}(s)$. Using standardized online oxygen-state distance $D_G(s) = \|(\bm{z}^{\text{ox}}_k(s) - \bm{\mu}_G)\oslash \bm{\sigma}_G\|_2^2$ and training-selected shrinkage $\rho \in [0, 1]$, we define dynamic affinity-weighted group fusion $\widehat{y}^{\text{aff}}_{k,g}(s)$
 \begin{equation}
-\widehat{y}^{\text{aff}}_{k,g}(s) = (1-\rho)\widehat{y}^{\text{pool}}_{k,g}(s) + \rho\Big[\gamma_{\text{6B}}(s)\widehat{y}^{\text{6B}}_{g}(s) + \big(1-\gamma_{\text{6B}}(s)\big)\widehat{y}^{\text{6C}}_{g}(s)\Big], \;\; \gamma_{\text{6B}}(s) = \frac{e^{-D_{\text{6B}}(s)/2}}{e^{-D_{\text{6B}}(s)/2} + e^{-D_{\text{6C}}(s)/2}}.
+\widehat{y}^{\text{aff}}_{k,g}(s) = (1-\rho)\widehat{y}^{\text{pool}}_{k,g}(s) + \rho\big[\gamma_{\text{6B}}(s)\widehat{y}^{\text{6B}}_{g}(s) + (1-\gamma_{\text{6B}}(s))\widehat{y}^{\text{6C}}_{g}(s)\big], \; \gamma_{\text{6B}}(s) = \frac{e^{-D_{\text{6B}}(s)/2}}{e^{-D_{\text{6B}}(s)/2} + e^{-D_{\text{6C}}(s)/2}}.
 \label{eq:q3_aff_group}
 \end{equation}
 Setting $\gamma_{\text{6B}}(s) \equiv 1/2$ reduces Eq. \eqref{eq:q3_aff_group} to equal-weight batch-grouped shrinkage fusion $\widehat{y}^{\text{eq}}_{k,g}(s)$.
@@ -685,31 +686,32 @@ $\text{CO}$ & \textbf{Bands and ratios, selected (1-SE zero)} & $\bm{4.164}$ & $
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.78\textwidth]{figures/优化图/22.png}
+\includegraphics[width=0.72\textwidth]{figures/优化图/22.png}
 \caption{Per-heat Change in MAE ($\text{m}^3/\text{s}$) relative to the oxygen baseline across each Held-out heat for $\text{CO}_2$ (left) and $\text{CO}$ (right). Markers compare 10 nm, fixed ($\alpha=0.50$), Bands and ratios, fixed ($\alpha=0.50$), and Bands and ratios, selected (1-SE); values below zero indicate error reduction.}
 \label{fig:q3_spec_res}
 \end{figure}
 
 Two conclusions emerge from Table \ref{tab:q3_ablation} and Figure \ref{fig:q3_spec_res}.
 \begin{enumerate}
-    \item \textbf{Hierarchical Residual Correction Outperforms Direct Concatenation.} Concatenating spectral peaks directly into tree inputs allows heat-specific intensity levels to distort splits, raising mean MAE to $1.710\text{ m}^3/\text{s}$ ($\text{CO}_2$) and $4.374\text{ m}^3/\text{s}$ ($\text{CO}$). Using PLS on normalized bands and two-color ratios strictly as a residual adjustment improves $7$ heats and ties $1$ for $\text{CO}_2$ (Figure \ref{fig:q3_spec_res}, left).
+    \item \textbf{Hierarchical Residual Correction vs. Direct Concatenation.} Concatenating spectral peaks directly into tree inputs allows heat-specific intensity levels to distort splits, raising mean MAE to $1.710\text{ m}^3/\text{s}$ ($\text{CO}_2$) and $4.374\text{ m}^3/\text{s}$ ($\text{CO}$). Using PLS on normalized bands and two-color ratios strictly as a residual adjustment improves $7$ heats and ties $1$ for $\text{CO}_2$ (Figure \ref{fig:q3_spec_res}, left).
     \item \textbf{Differential Spectral Value Between $\text{CO}_2$ and $\text{CO}$.} On this 10-heat dataset, the broadband and two-color features improve cross-heat $\text{CO}_2$ prediction but provide no stable cross-heat gain for $\text{CO}$. For $\text{CO}$, the inner 1-SE rule selects $\alpha_{\text{CO}} = 0$ in all ten outer folds. In the held-out results (Figure \ref{fig:q3_spec_res}, right), fixing $\alpha = 0.50$ increases MAE on Heats 1 to 4. A plausible physical hypothesis is that $\text{CO}_2$ reflects secondary combustion near the converter mouth, coupling more directly with visible-to-near-infrared flame spectral shape and two-color ratios, whereas $\text{CO}$ originates mainly from bath decarburization and is already well captured by oxygen features ($R^2 = 0.892$).
 \end{enumerate}
 
+\enlargethispage{2\baselineskip}
 \textbf{(3) Fusion Strategy Comparison and Difficult-Case (Attachment 5) Analysis}
 
 Figure \ref{fig:q3_rep_heat4} compares Observed and 20 s forecast trajectories on a typical heat (Attachment 4, \texttt{6B03271}) and heat 5 under atypical operating conditions (Attachment 5, \texttt{6C02057}). Figure \ref{fig:q3_group_aff} presents the $90$ directed cross-heat test RMSE values from single-heat oxygen models at $20\text{ s}$ lead.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.62\textwidth]{figures/优化图/新图.png}
+\includegraphics[width=0.58\textwidth]{figures/优化图/新图.png}
 \caption{Observed versus 20 s forecast trajectories for $\text{CO}_2$ flow ($\text{m}^3/\text{s}$, top) and $\text{CO}$ flow ($\text{m}^3/\text{s}$, bottom) against Analyzer time (s) on Attachment 4 (left) and Attachment 5 (right).}
 \label{fig:q3_rep_heat4}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.68\textwidth]{figures/补充实验的图/5.png}
+\includegraphics[width=0.62\textwidth]{figures/补充实验的图/5.png}
 \caption{Directed cross-heat test RMSE ($\text{m}^3/\text{s}$) matrices of single-heat oxygen models at $20\text{ s}$ lead ($90$ Training attachment to Test attachment pairs) for $\text{CO}_2$ (left) and $\text{CO}$ (right). Black boxes mark the \texttt{6B}/\texttt{6C} batch split and the special regime of Attachment 5.}
 \label{fig:q3_group_aff}
 \end{figure}
@@ -718,6 +720,7 @@ In the $90$-pair single-heat transfer experiment (Figure \ref{fig:q3_group_aff})
 
 \subsubsection{Model Validation}
 
+\enlargethispage{3\baselineskip}
 \textbf{(1) Regime and Attachment 5 Sensitivity}
 
 Partitioning predictions by issue time into early ($0$ to $120\text{ s}$, $2\,400$ points), middle ($120$ to $360\text{ s}$, $4\,792$ points), and late ($>360\text{ s}$, $5\,854$ points) stages gives heat-mean MAE of $1.272$, $2.016$, and $1.490\text{ m}^3/\text{s}$ for $\text{CO}_2$, and $1.137$, $5.382$, and $4.386\text{ m}^3/\text{s}$ for $\text{CO}$ (on $222$ deduplicated points across $14$ oxygen-switch events in $8$ heats, mean MAE is $1.171$ and $0.202\text{ m}^3/\text{s}$). On the $12\,334$ common raw points of the nine regular heats, we compare three training scenarios for the oxygen baseline with respect to Attachment 5, namely leave-one-heat-out evaluation on the ten-heat dataset under the nominal clock, excluding Attachment 5 and retraining on 9 heats, and setting Attachment 5 to a $1.0\text{ s}$ step before retraining. Across the nine regular heats, $\text{CO}_2$ heat-mean MAE is $1.599$, $1.594$, and $1.655\text{ m}^3/\text{s}$ (mean $R^2$ of $0.836$, $0.833$, and $0.826$), and $\text{CO}$ heat-mean MAE is $4.171$, $4.364$, and $4.328\text{ m}^3/\text{s}$ (mean $R^2$ of $0.899$, $0.890$, and $0.891$). On the nine regular heats, retaining heat 5 reduced mean $\text{CO}$ MAE from $4.364$ to $4.171\text{ m}^3/\text{s}$, while mean $\text{CO}_2$ MAE changed from $1.594$ to $1.599\text{ m}^3/\text{s}$.
@@ -751,9 +754,10 @@ $\text{CO}$ & $30\text{ s}$ sampling + sample-and-hold & $1.67\%$ & $6.074$ & $1
 \end{tabularx}
 \end{table}
 
-Table \ref{tab:q3_sampling} reports the $30\text{ s}$ replay on $12\,828$ common blind test points. Naive sample-and-hold at $30\text{ s}$ degrades heat-mean MAE to $2.556\text{ m}^3/\text{s}$ ($\text{CO}_2$) and $6.074\text{ m}^3/\text{s}$ ($\text{CO}$). With causal residual correction every $30\text{ s}$ ($98.3\%$ fewer planned samples), $\text{CO}_2$ heat-mean MAE drops from $1.690$ to $1.240\text{ m}^3/\text{s}$ (worst-heat MAE changes from $2.504$ to $2.634\text{ m}^3/\text{s}$), and $\text{CO}$ heat-mean MAE drops from $4.165$ to $2.726\text{ m}^3/\text{s}$ (heat-mean $R^2 = 0.952$, worst-heat MAE down from $7.586$ to $4.157\text{ m}^3/\text{s}$). In a separate $60\text{ s}$ replay, sample-and-hold worsens heat-mean MAE to $3.239\text{ m}^3/\text{s}$ ($\text{CO}_2$) and $9.005\text{ m}^3/\text{s}$ ($\text{CO}$), whereas residual correction lowers worst-heat $\text{CO}_2$ MAE to $2.071\text{ m}^3/\text{s}$. These offline replay results show that intermittent updates substantially improve the oxygen baseline under reduced sampling frequency.
+Table \ref{tab:q3_sampling} reports the $30\text{ s}$ replay on $12\,828$ common blind test points. Naive sample-and-hold at $30\text{ s}$ degrades heat-mean MAE to $2.556\text{ m}^3/\text{s}$ ($\text{CO}_2$) and $6.074\text{ m}^3/\text{s}$ ($\text{CO}$). With causal residual correction every $30\text{ s}$ ($98.3\%$ fewer planned samples), $\text{CO}_2$ heat-mean MAE drops from $1.690$ to $1.240\text{ m}^3/\text{s}$ (worst-heat MAE changes from $2.504$ to $2.634\text{ m}^3/\text{s}$), and $\text{CO}$ heat-mean MAE drops from $4.165$ to $2.726\text{ m}^3/\text{s}$ (heat-mean $R^2 = 0.952$, worst-heat MAE down from $7.586$ to $4.157\text{ m}^3/\text{s}$). In a separate $60\text{ s}$ replay, sample-and-hold worsens heat-mean MAE to $3.239$ ($\text{CO}_2$) and $9.005\text{ m}^3/\text{s}$ ($\text{CO}$), whereas residual correction lowers worst-heat $\text{CO}_2$ MAE to $2.071\text{ m}^3/\text{s}$. These offline replay results show that intermittent updates substantially improve the oxygen baseline under reduced sampling frequency.
 
 \section{Model Evaluation and Generalization}
+\enlargethispage{4\baselineskip}
 
 \subsection{Strengths of the Models}
 \begin{enumerate}
@@ -762,6 +766,7 @@ Table \ref{tab:q3_sampling} reports the $30\text{ s}$ replay on $12\,828$ common
     \item \textbf{Strict Online Causality and Nested Leave-One-Heat-Out Validation.} At each prediction time $s$, the primary model uses only current and past oxygen-meter and spectral observations ($u \le s$). At the fixed $20\text{ s}$ lead, hyperparameters and spectral weights are selected using only the training heats in each outer fold. For $\text{CO}_2$, the model selects a correction based on normalized broadband energy shares and two-color ratios in nine of ten folds, yielding a heat-mean MAE of $1.643\text{ m}^3/\text{s}$. For $\text{CO}$, the 1-SE rule selects zero spectral weight in all ten folds. In addition, the oxygen baseline supports $30\text{ s}$ intermittent sampling updates in offline replay.
 \end{enumerate}
 
+\enlargethispage{4\baselineskip}
 \subsection{Limitations and Future Improvements}
 \begin{enumerate}
     \item \textbf{Lack of Hardware Timestamps, Radiometric Calibration, and Auxiliary Process Logs.} Independent hardware timestamps, lance height, records of auxiliary material additions, and spectral radiometric calibration factors are unavailable in the dataset. As a result, classifying Attachment 5 as high-flow depends on the nominal time-axis assumption, and clipped regions at $65\,535$ provide only lower bounds. Integrating PLC process logs and hardware timestamps would support soft sensors combining carbon-oxygen balance with two-color pyrometry.
@@ -786,31 +791,31 @@ The proposed workflow links modality-specific quality control and conservation-p
 \newpage
 \section*{Appendix: Per-Heat Validation Details and Reproducibility Checklist}
 
-\enlargethispage{3\baselineskip}Table \ref{tab:q3_per_heat} reports the per-heat leave-one-heat-out (LOHO) cross-validation metrics of the final fixed $20\text{ s}$ fusion model across all 10 attachment datasets. Table \ref{tab:app_repro} lists the software environment (\texttt{Python 3.11} with \texttt{NumPy 1.26}, \texttt{SciPy 1.12}, \texttt{Pandas 2.2}, \texttt{Scikit-learn 1.4}, \texttt{XGBoost 2.0}, and \texttt{Matplotlib 3.8}) and maps the core figures, tables, and supplementary experiments to their execution scripts and archived result tables.
+\enlargethispage{3\baselineskip}Table \ref{tab:q3_per_heat} reports the per-heat leave-one-heat-out (LOHO) cross-validation metrics of the final fixed $20\text{ s}$ fusion model across all 10 attachment datasets. Table \ref{tab:app_repro} lists the software environment (\texttt{Python 3.11}, \texttt{NumPy 1.26}, \texttt{SciPy 1.12}, \texttt{Pandas 2.2}, \texttt{Scikit-learn 1.4}, \texttt{XGBoost 2.0}, \texttt{Matplotlib 3.8}) and maps the core figures, tables, and supplementary experiments to their execution scripts and archived result tables.
 
 \begin{table}[htbp]
 \centering
 \caption{Per-heat leave-one-heat-out (LOHO) validation metrics of the final fixed $20\text{ s}$ fusion model across all 10 attachment datasets (MAE in $\text{m}^3/\text{s}$)}
 \label{tab:q3_per_heat}
-\small\setlength{\tabcolsep}{5pt}
-\begin{tabular}{l c c c c c c}
+\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{l c c c Y c Y}
 \toprule
-Attachment (Heat ID) & Scorable pts & Coverage & $\text{CO}_2$ MAE & $\text{CO}_2$ per-heat $R^2$ & $\text{CO}$ MAE & $\text{CO}$ per-heat $R^2$ \\
+Attachment (Heat ID) & Scorable pts & Coverage & $\text{CO}_2$ MAE & $\text{CO}_2$ $R^2$ & $\text{CO}$ MAE & $\text{CO}$ $R^2$ \\
 \midrule
-Attachment 1 (\texttt{6B03205}) & $1\,439$ & $97.3\%$ & $2.371$ & $0.652$ & $7.583$ & $0.758$ \\
-Attachment 2 (\texttt{6B03206}) & $1\,271$ & $96.9\%$ & $1.934$ & $0.830$ & $4.304$ & $0.919$ \\
-Attachment 3 (\texttt{6B03270}) & $1\,373$ & $97.2\%$ & $1.731$ & $0.848$ & $5.251$ & $0.883$ \\
-Attachment 4 (\texttt{6B03271}) & $1\,380$ & $97.2\%$ & $1.423$ & $0.894$ & $3.985$ & $0.916$ \\
-\textbf{Attachment 5 (\texttt{6C02057})} & $\bm{712}$ & $\bm{94.7\%}$ & $\bm{2.448}$ & $\bm{-0.266}$ & $\bm{4.102}$ & $\bm{0.831}$ \\
-Attachment 6 (\texttt{6C02058}) & $1\,303$ & $97.0\%$ & $1.809$ & $0.796$ & $2.294$ & $0.973$ \\
-Attachment 7 (\texttt{6C02059}) & $1\,395$ & $97.2\%$ & $0.877$ & $0.960$ & $2.857$ & $0.956$ \\
-Attachment 8 (\texttt{6C02060}) & $1\,333$ & $97.1\%$ & $1.106$ & $0.867$ & $3.260$ & $0.921$ \\
-Attachment 9 (\texttt{6C02107}) & $1\,419$ & $97.3\%$ & $1.652$ & $0.821$ & $2.990$ & $0.942$ \\
-Attachment 10 (\texttt{6C02108}) & $1\,421$ & $97.3\%$ & $1.074$ & $0.910$ & $5.018$ & $0.827$ \\
+Att. 1 (\texttt{6B03205}) & $1\,439$ & $97.3\%$ & $2.371$ & $0.652$ & $7.583$ & $0.758$ \\
+Att. 2 (\texttt{6B03206}) & $1\,271$ & $96.9\%$ & $1.934$ & $0.830$ & $4.304$ & $0.919$ \\
+Att. 3 (\texttt{6B03270}) & $1\,373$ & $97.2\%$ & $1.731$ & $0.848$ & $5.251$ & $0.883$ \\
+Att. 4 (\texttt{6B03271}) & $1\,380$ & $97.2\%$ & $1.423$ & $0.894$ & $3.985$ & $0.916$ \\
+\textbf{Att. 5 (\texttt{6C02057})} & $\bm{712}$ & $\bm{94.7\%}$ & $\bm{2.448}$ & $\bm{-0.266}$ & $\bm{4.102}$ & $\bm{0.831}$ \\
+Att. 6 (\texttt{6C02058}) & $1\,303$ & $97.0\%$ & $1.809$ & $0.796$ & $2.294$ & $0.973$ \\
+Att. 7 (\texttt{6C02059}) & $1\,395$ & $97.2\%$ & $0.877$ & $0.960$ & $2.857$ & $0.956$ \\
+Att. 8 (\texttt{6C02060}) & $1\,333$ & $97.1\%$ & $1.106$ & $0.867$ & $3.260$ & $0.921$ \\
+Att. 9 (\texttt{6C02107}) & $1\,419$ & $97.3\%$ & $1.652$ & $0.821$ & $2.990$ & $0.942$ \\
+Att. 10 (\texttt{6C02108}) & $1\,421$ & $97.3\%$ & $1.074$ & $0.910$ & $5.018$ & $0.827$ \\
 \midrule
-\textbf{10-heat total / heat-mean} & $\bm{13\,046}$ & $\bm{96.9\%}$ & $\bm{1.643}$ & $\bm{0.731}$ (\textbf{pooled $\bm{0.827}$}) & $\bm{4.164}$ & $\bm{0.892}$ (\textbf{pooled $\bm{0.892}$}) \\
+\textbf{10-heat total / heat-mean} & $\bm{13\,046}$ & $\bm{96.9\%}$ & $\bm{1.643}$ & $\bm{0.731}$ (\textbf{pool $\bm{0.827}$}) & $\bm{4.164}$ & $\bm{0.892}$ (\textbf{pool $\bm{0.892}$}) \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 \begin{table}[htbp]
@@ -818,7 +823,7 @@ Attachment 10 (\texttt{6C02108}) & $1\,421$ & $97.3\%$ & $1.074$ & $0.910$ & $5.
 \caption{Mapping between core figures and tables in the paper, solver scripts, and archived result files}
 \label{tab:app_repro}
 \footnotesize\setlength{\tabcolsep}{3.0pt}
-\begin{tabularx}{\textwidth}{l l X}
+\begin{tabularx}{\textwidth}{l p{4.2cm} X}
 \toprule
 Paper location & Solver script entry & Archived result files and verification scope \\
 \midrule
