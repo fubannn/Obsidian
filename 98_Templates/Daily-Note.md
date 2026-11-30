@@ -217,13 +217,21 @@ writingCard("梦", "dream", "点击书写…");
 
 /* ---- 随笔：按"次"记录，每段自动盖时间戳（样式同每日积累） ----
    [!essay] callout 里每段之间空行分隔；段落第一行若是 "- HH:mm" 或 "- MM-DD HH:mm"
-   （补写旧日记时带日期）即时间戳行，正文跟在同一行后面。最新一段在最上。 */
+   （补写旧日记时带日期）即时间戳行，正文跟在同一行后面。时间早的在上，新段落接在最下面。 */
 const essayCard = grid.createDiv({ cls: "dd-card dd-write dd-essay" });
 const essayHead = essayCard.createDiv({ cls: "dd-head" });
 essayHead.createDiv({ cls: "dd-title", text: "随笔" });
 const essayAdd = essayHead.createSpan({ cls: "dd-hint dd-essay-add", text: "＋ 接着写" });
 essayAdd.title = "新增一段（自动记时间）";
 const essayBody = essayCard.createDiv({ cls: "dd-body" });
+// 列表滚动位置：保存会让整块重渲染（DOM 重建），所以记在全局里，新 DOM 上还原
+const essayKeep = window.__ddEssayKeep && window.__ddEssayKeep.owner === cur.file.path
+  ? window.__ddEssayKeep : { owner: cur.file.path, pos: 0 };
+window.__ddEssayKeep = essayKeep;
+essayBody.addEventListener("scroll", () => {
+  if (essayCard.classList.contains("is-editing")) return; // 编辑态列表被换成输入框，别把位置记成 0
+  essayKeep.pos = essayBody.scrollTop;
+});
 
 const ESSAY_TS = /^-\s+(\d{2}:\d{2}|\d{2}-\d{2}\s+\d{2}:\d{2})\s+([\s\S]*)$/;
 function essayParse(text) {
@@ -242,8 +250,30 @@ function essayParse(text) {
     return { stamp: "", lines };
   }).filter((p) => p.lines.join("\n").trim());
 }
+// 排序：时间早的在上，新段落接在最下面。
+// 无时间戳的旧段落（改版前写的）固定在最上、保持原序；同一时刻也保持原序（Array.sort 稳定）
+function essaySortKey(stamp) {
+  if (!stamp) return -Infinity;
+  const ref = day && day.isValid ? day.toJSDate() : new Date(); // 日记所属日期（以文件名为准）
+  const hm = /^(\d{2}):(\d{2})$/.exec(stamp);
+  const md = /^(\d{2})-(\d{2})\s+(\d{2}):(\d{2})$/.exec(stamp);
+  if (hm) return new Date(ref.getFullYear(), ref.getMonth(), ref.getDate(), +hm[1], +hm[2]).getTime();
+  if (md) {
+    const at = (y) => new Date(y, +md[1] - 1, +md[2], +md[3], +md[4]).getTime();
+    const y = ref.getFullYear();
+    // 年份取离日记日期最近的那一年（12-31 的日记里补写 01-01 的戳，算次年）
+    return [y - 1, y, y + 1].map(at).reduce((best, c) => (Math.abs(c - ref.getTime()) < Math.abs(best - ref.getTime()) ? c : best));
+  }
+  return -Infinity;
+}
+function essaySort(paras) {
+  return paras
+    .map((p, i) => ({ p, i, k: essaySortKey(p.stamp) }))
+    .sort((a, b) => (a.k === b.k ? a.i - b.i : a.k < b.k ? -1 : 1))
+    .map((x) => x.p);
+}
 function essaySerialize(paras) {
-  // 倒序存回（最新的在最上）；时间戳段落首行 "- HH:mm 正文"，无戳段落原样
+  // 按当前顺序存回（已是时间早→晚）；时间戳段落首行 "- HH:mm 正文"，无戳段落原样
   const out = [];
   paras.forEach((p) => {
     const body = p.lines.join("\n").trim();
@@ -260,9 +290,9 @@ function essayNowStamp() {
   return now.format("MM-DD HH:mm");
 }
 
-let essayParas = essayParse(textOf(blocks.essay));
+let essayParas = essaySort(essayParse(textOf(blocks.essay)));
 
-function essayRender() {
+function essayRender(to) {
   essayBody.textContent = "";
   if (!essayParas.length) {
     essayBody.createDiv({ cls: "dd-placeholder", text: "点击书写…（点“＋接着写”会自动记下时间）" });
@@ -293,6 +323,9 @@ function essayRender() {
       essayEditPara(p);
     });
   }
+  // 新增后滚到最下面（新段在最下）；其余情况还原到操作前的位置
+  essayBody.scrollTop = to === "bottom" || essayKeep.pos === "bottom" ? essayBody.scrollHeight : essayKeep.pos;
+  essayKeep.pos = essayBody.scrollTop;
 }
 
 function essayEditPara(p) {
@@ -353,9 +386,10 @@ function essayAddPara() {
     window.__ddEdit = null;
     essayCard.classList.remove("is-editing");
     if (cancelled || !mine || !v) { essayRender(); return; }
-    essayParas.unshift({ stamp: essayNowStamp(), lines: v.split("\n") });
+    essayParas = essaySort([...essayParas, { stamp: essayNowStamp(), lines: v.split("\n") }]);
+    essayKeep.pos = "bottom"; // 保存会触发整块重渲染，新 DOM 据此滚到最下面
     try { await saveCallout("essay", essaySerialize(essayParas)); } catch (e) { console.warn("[daily] 随笔保存失败", e); }
-    essayRender();
+    essayRender("bottom");
   });
 }
 essayAdd.addEventListener("click", (ev) => { ev.stopPropagation(); essayAddPara(); });
