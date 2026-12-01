@@ -230,6 +230,7 @@ const essayKeep = window.__ddEssayKeep && window.__ddEssayKeep.owner === cur.fil
 window.__ddEssayKeep = essayKeep;
 essayBody.addEventListener("scroll", () => {
   if (essayCard.classList.contains("is-editing")) return; // 编辑态列表被换成输入框，别把位置记成 0
+  if (essayKeep.restoring) return; // 恢复过程中浏览器自己派发的 scroll 事件，别当成用户操作
   essayKeep.pos = essayBody.scrollTop;
 });
 
@@ -244,14 +245,16 @@ function essayParse(text) {
     buf.push(l);
   }
   if (buf) paras.push(buf);
+  // at = 这段所属"一次"的时间：同一次输入里按空行分出的后续段落没有自己的戳，跟着前面最近的带戳段落走
+  let at = "";
   return paras.map((lines) => {
     const m = ESSAY_TS.exec(lines[0]);
-    if (m) return { stamp: m[1], lines: [m[2], ...lines.slice(1)] };
-    return { stamp: "", lines };
+    if (m) { at = m[1]; return { stamp: m[1], at, lines: [m[2], ...lines.slice(1)] }; }
+    return { stamp: "", at, lines };
   }).filter((p) => p.lines.join("\n").trim());
 }
-// 排序：时间早的在上，新段落接在最下面。
-// 无时间戳的旧段落（改版前写的）固定在最上、保持原序；同一时刻也保持原序（Array.sort 稳定）
+// 排序：按 at 时间早的在上，新段落接在最下面；续写段落（无戳）随它所属的那一次一起走。
+// 最前面没有归属的无戳旧段落（改版前写的）固定在最上、保持原序；同一时刻也保持原序（Array.sort 稳定）
 function essaySortKey(stamp) {
   if (!stamp) return -Infinity;
   const ref = day && day.isValid ? day.toJSDate() : new Date(); // 日记所属日期（以文件名为准）
@@ -268,7 +271,7 @@ function essaySortKey(stamp) {
 }
 function essaySort(paras) {
   return paras
-    .map((p, i) => ({ p, i, k: essaySortKey(p.stamp) }))
+    .map((p, i) => ({ p, i, k: essaySortKey(p.at) }))
     .sort((a, b) => (a.k === b.k ? a.i - b.i : a.k < b.k ? -1 : 1))
     .map((x) => x.p);
 }
@@ -324,8 +327,30 @@ function essayRender(to) {
     });
   }
   // 新增后滚到最下面（新段在最下）；其余情况还原到操作前的位置
-  essayBody.scrollTop = to === "bottom" || essayKeep.pos === "bottom" ? essayBody.scrollHeight : essayKeep.pos;
-  essayKeep.pos = essayBody.scrollTop;
+  const want = to === "bottom" || essayKeep.pos === "bottom" ? "bottom" : essayKeep.pos;
+  let tries = 0;
+  const restore = () => {
+    if (essayCard.classList.contains("is-editing")) return; // 这期间用户已经点进去编辑了
+    if (!essayBody.isConnected || !essayBody.clientHeight) {
+      // 块刚重渲染时容器可能还没挂进文档/没排完版（旧闭包里的 essayBody 脱离文档后也会走到这里，几帧后自然放弃）
+      if (++tries < 90) requestAnimationFrame(restore); // 最多 ~1.5s，从容应对晚挂载/慢排版
+      return;
+    }
+    // 设置 scrollTop 会异步派发 scroll，这中间 0/中间值都可能冒上来；盖住这一小段，别把它写回 essayKeep
+    essayKeep.restoring = true;
+    essayBody.scrollTop = want === "bottom" ? essayBody.scrollHeight : want;
+    essayKeep.pos = essayBody.scrollTop;
+    requestAnimationFrame(() => requestAnimationFrame(() => { essayKeep.restoring = false; }));
+  };
+  // 用户真正滚过就不该再被晚到的重渲染拉回；只有编程式定位期间才让滚动事件闭嘴
+  essayBody.addEventListener("wheel", () => { essayKeep.user = true; }, { passive: true });
+  essayBody.addEventListener("touchmove", () => { essayKeep.user = true; }, { passive: true });
+  restore();
+  if (!essayKeep.done) {
+    essayKeep.done = true;
+    // 图片/markdown 晚排版后列表高度还会变，再对一次；之后用户自己滚到哪就算哪
+    setTimeout(() => { if (!essayKeep.user) restore(); }, 300);
+  }
 }
 
 function essayEditPara(p) {
@@ -386,7 +411,8 @@ function essayAddPara() {
     window.__ddEdit = null;
     essayCard.classList.remove("is-editing");
     if (cancelled || !mine || !v) { essayRender(); return; }
-    essayParas = essaySort([...essayParas, { stamp: essayNowStamp(), lines: v.split("\n") }]);
+    const stamp = essayNowStamp();
+    essayParas = essaySort([...essayParas, { stamp, at: stamp, lines: v.split("\n") }]);
     essayKeep.pos = "bottom"; // 保存会触发整块重渲染，新 DOM 据此滚到最下面
     try { await saveCallout("essay", essaySerialize(essayParas)); } catch (e) { console.warn("[daily] 随笔保存失败", e); }
     essayRender("bottom");
