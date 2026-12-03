@@ -13,16 +13,16 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "01_Diary/2026-12-01.md",
+                "file": "01_Diary/2026-12-02.md",
                 "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "2026-12-01"
+              "title": "2026-12-02"
             }
           },
           {
-            "id": "525e571025c92945",
+            "id": "f1d0c7129c608915",
             "type": "leaf",
             "state": {
               "type": "full-calendar-view",
@@ -30,25 +30,9 @@
               "icon": "calendar-glyph",
               "title": "Calendar"
             }
-          },
-          {
-            "id": "90527d7d6de33c60",
-            "type": "leaf",
-            "pinned": true,
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Home.md",
-                "mode": "preview",
-                "source": false
-              },
-              "pinned": true,
-              "icon": "lucide-file",
-              "title": "Home"
-            }
           }
         ],
-        "currentTab": 2
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -244,15 +228,17 @@
       "full-calendar-remastered:Open calendar agent": false
     }
   },
-  "active": "90527d7d6de33c60",
+  "active": "f1d0c7129c608915",
   "lastOpenFiles": [
+    "05_Calendar/Life/2026-12-03 身份证补办.md",
+    "01_Diary/2026-12-01.md",
+    "Home.md",
+    "01_Diary/2026-12-02.md",
     "01_Diary/2026-11-26.md",
     "01_Diary/2026-11-25.md",
     "01_Diary/2026-11-27.md",
-    "Home.md",
     "01_Diary/2026-11-28.md",
     "01_Diary/2026-11-29.md",
-    "01_Diary/2026-12-01.md",
     "01_Diary/2026-11-30.md",
     "98_Templates/Daily-Note.md.tmp.34116.71660ff7db9b",
     "98_Templates/Daily-Note.md.tmp.34116.c092ef8ca64c",
@@ -279,8 +265,6 @@
     "03_Projects/数模/26亚太杯/论文/问题二v1.0.md",
     "03_Projects/数模/26亚太杯/论文/问题三v1.0.md",
     "03_Projects/数模/26亚太杯/论文/问题三v1.1.md",
-    "03_Projects/数模/26亚太杯/论文/问题一v1.0.md",
-    "03_Projects/数模/26亚太杯/论文/问题重述v1.0.md",
     "20s主方案/tables/spectral_residual",
     "Pasted image 20261118170053.png",
     "未命名.canvas"
