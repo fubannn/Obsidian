@@ -10,15 +10,27 @@
           {
             "id": "e7a7b303c61786dc",
             "type": "leaf",
+            "pinned": true,
             "state": {
               "type": "markdown",
               "state": {
-                "file": "01_Diary/2026-12-03.md",
+                "file": "Home.md",
                 "mode": "preview",
                 "source": false
               },
+              "pinned": true,
               "icon": "lucide-file",
-              "title": "2026-12-03"
+              "title": "Home"
+            }
+          },
+          {
+            "id": "5ab220ffb6bd79ee",
+            "type": "leaf",
+            "state": {
+              "type": "full-calendar-view",
+              "state": {},
+              "icon": "calendar-glyph",
+              "title": "Calendar"
             }
           }
         ]
@@ -219,8 +231,11 @@
   },
   "active": "e7a7b303c61786dc",
   "lastOpenFiles": [
+    "05_Calendar/Assignments/2026-12-04 大物作业.md",
+    "05_Calendar/Assignments/2026-11-29 电路作业.md",
     "Home.md",
     "01_Diary/2026-12-03.md",
+    "99_Attachments/spark-20261204-101217.png",
     "99_Attachments/spark-20261203-223215.jpg",
     "01_Diary/2026-12-02.md",
     "05_Calendar/Life/2026-12-03 身份证补办.md",
@@ -253,7 +268,6 @@
     "03_Projects/数模/26亚太杯/论文/模型评价与展望.md",
     "03_Projects/数模/26亚太杯/论文/论文全文定稿v1.0_23页紧凑版.tex",
     "03_Projects/数模/26亚太杯/论文/问题三v2.0.md",
-    "03_Projects/数模/26亚太杯/论文/问题二v1.0.md",
     "20s主方案/tables/spectral_residual",
     "Pasted image 20261118170053.png",
     "未命名.canvas"

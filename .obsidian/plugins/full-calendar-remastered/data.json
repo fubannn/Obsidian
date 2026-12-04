@@ -153,13 +153,13 @@
       "created.total": 13,
       "created.local": 13,
       "meta.firstActionAt": 1794997037394,
-      "meta.lastActionAt": 1796307345462,
+      "meta.lastActionAt": 1796351051080,
       "day.action.2026-11-18": 4,
       "day.created.2026-11-18": 2,
       "deleted.total": 1,
       "deleted.local": 1,
-      "updated.total": 28,
-      "updated.local": 28,
+      "updated.total": 29,
+      "updated.local": 29,
       "day.action.2026-11-19": 2,
       "day.created.2026-11-19": 2,
       "day.action.2026-11-20": 13,
@@ -172,7 +172,8 @@
       "tz.Asia/Hong_Kong": 1,
       "day.action.2026-11-26": 3,
       "day.action.2026-12-03": 2,
-      "day.created.2026-12-03": 1
+      "day.created.2026-12-03": 1,
+      "day.action.2026-12-04": 1
     },
     "unlockedAt": {},
     "shown": {}
