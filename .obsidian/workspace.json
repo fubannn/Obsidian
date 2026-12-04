@@ -48,7 +48,7 @@
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -244,7 +244,7 @@
       "full-calendar-remastered:Open calendar agent": false
     }
   },
-  "active": "5ab220ffb6bd79ee",
+  "active": "649201af9bcdda18",
   "lastOpenFiles": [
     "Home.md",
     "01_Diary/2026-12-04.md",
