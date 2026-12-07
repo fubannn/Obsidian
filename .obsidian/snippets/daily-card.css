@@ -461,27 +461,23 @@ body:not(.disable-callout-styling) .theme-dark .daily-card .callout {
   margin: 0 !important;
 }
 
-/* ---------- 网格（v5.1 用户手绘）：左列 Hero / 随笔(大) / 梦(小)；中列 歌曲播放条(上) / 每日积累(吃满在下)；右列日程 ----------
-   左列随笔最大、梦挪到最下；中列第 2 行是歌曲卡（矮），第 3 行积累吃满。 */
+/* ---------- 网格（v5.1 用户手绘红框为准）：左列 Hero / 随笔(大) / 梦(底部小条)；中列 歌曲播放器(顶，与 Hero 同高) / 每日积累(吃满到最底)；右列日程 ----------
+   行1 = Hero + 播放器（auto，两者同高对齐）；行2 = 随笔（1fr，占满剩余）；行3 = 梦（矮条）。每日积累跨行2+3，底边与梦对齐。 */
 .daily-desk .daily-desk-grid {
   height: 100%;
   min-height: 0;
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.05fr) minmax(200px, 0.62fr);
-  grid-template-rows: auto auto minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) clamp(140px, 19%, 220px);
   gap: 12px;
 }
 
 .daily-desk .dd-hero { grid-column: 1; grid-row: 1; }
-.daily-desk .dd-dream { grid-column: 1; grid-row: 3; min-height: 180px; }
+.daily-desk .dd-music { grid-column: 2; grid-row: 1; }
 .daily-desk .dd-essay { grid-column: 1; grid-row: 2; }
-.daily-desk .dd-music { grid-column: 2; grid-row: 2; }
-.daily-desk .dd-spark { grid-column: 2; grid-row: 3; }
+.daily-desk .dd-spark { grid-column: 2; grid-row: 2 / 4; }
+.daily-desk .dd-dream { grid-column: 1; grid-row: 3; }
 .daily-desk .dd-sched { grid-column: 3; grid-row: 1 / 4; }
-
-/* 歌曲卡只占第 2 行（与随笔同一行），行高随歌单内容走，超长时列表内部滚动 */
-.daily-desk .dd-music { flex: 0 0 auto; }
-.daily-desk .dd-music .dd-music-body { flex: 0 1 auto; }
 
 /* ---------- 玻璃卡 ---------- */
 .daily-desk .dd-card {
@@ -989,35 +985,25 @@ body:not(.disable-callout-styling) .theme-dark .daily-card .callout {
 }
 .daily-desk .dd-spark-item:hover .dd-spark-del { opacity: 1; }
 
-/* ---------- 今日歌曲：网易云小组件风（唱片 + 播放键，配色随桌面） ---------- */
-.daily-desk .dd-music-body {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding-right: 2px;
-}
-
-.daily-desk .dd-music-item {
-  display: flex;
+/* ---------- 今日歌曲：网易云小组件风播放器（唱片 + 唱臂 + 可编辑歌名 + ⏮ ⏯ ⏭），配色随桌面 ---------- */
+.daily-desk .dd-music {
+  flex-direction: row;
   align-items: center;
-  gap: 14px;
-  padding: 10px 12px;
-  border-radius: 14px;
-  background: rgba(120, 120, 128, 0.06);
+  gap: 18px;
+  padding: 12px 18px;
 }
 
-.theme-dark .daily-desk .dd-music-item {
-  background: rgba(235, 235, 245, 0.06);
-}
-
-/* 黑胶唱片：中间旋转，hover 加速一点 */
-.daily-desk .dd-disc {
+/* 唱片 + 唱臂（唱臂只是装饰，压在唱片右上角） */
+.daily-desk .dd-disc-wrap {
   flex: none;
-  width: 56px;
-  height: 56px;
+  position: relative;
+  width: 92px;
+  height: 92px;
+}
+
+.daily-desk .dd-disc {
+  position: absolute;
+  inset: 0;
   border-radius: 50%;
   background:
     radial-gradient(circle at center,
@@ -1031,16 +1017,16 @@ body:not(.disable-callout-styling) .theme-dark .daily-card .callout {
       rgba(255, 255, 255, 0.05) 53% 54%,
       transparent 55% 66%),
     #3a3a3e;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18), inset 0 0 0 2px rgba(255, 255, 255, 0.08);
-  position: relative;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2), inset 0 0 0 2px rgba(255, 255, 255, 0.08);
   display: flex;
   align-items: center;
   justify-content: center;
-  animation: dd-disc-spin 12s linear infinite;
+  cursor: pointer;
+  animation: dd-disc-spin 14s linear infinite;
   animation-play-state: paused;
 }
 
-.daily-desk .dd-music-item:hover .dd-disc { animation-play-state: running; }
+.daily-desk .dd-disc.is-spinning { animation-play-state: running; }
 
 @keyframes dd-disc-spin {
   from { transform: rotate(0deg); }
@@ -1054,39 +1040,110 @@ body:not(.disable-callout-styling) .theme-dark .daily-card .callout {
 
 .daily-desk .dd-disc.has-cover img {
   position: absolute;
-  inset: 12%;
-  width: 76%;
-  height: 76%;
+  inset: 13%;
+  width: 74%;
+  height: 74%;
   border-radius: 50%;
   object-fit: cover;
-  /* 旋转的是整个圆盘，图跟着一起转 */
 }
 
 .daily-desk .dd-disc-hole {
   position: relative;
   z-index: 1;
-  width: 10px;
-  height: 10px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
   background: #f4f1ec;
-  box-shadow: 0 0 0 3px rgba(20, 20, 22, 0.55), 0 1px 3px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0 0 4px rgba(20, 20, 22, 0.55), 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
+.daily-desk .dd-disc:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(165, 205, 255, 0.7), 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+/* 唱臂：一根细杆 + 唱头，播放时轻轻落到唱片上 */
+.daily-desk .dd-disc-arm {
+  position: absolute;
+  right: -6px;
+  top: -8px;
+  width: 34px;
+  height: 52px;
+  pointer-events: none;
+  transform-origin: 78% 16%;
+  transform: rotate(-24deg);
+  transition: transform 0.35s ease;
+}
+
+.daily-desk .dd-disc-arm::before {
+  content: "";
+  position: absolute;
+  right: 3px;
+  top: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #d9d9de;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.daily-desk .dd-disc-arm::after {
+  content: "";
+  position: absolute;
+  right: 7px;
+  top: 10px;
+  width: 4px;
+  height: 34px;
+  border-radius: 2px;
+  background: linear-gradient(#e6e6ea, #b9b9c0);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transform: rotate(20deg);
+  transform-origin: 50% 0;
+}
+
+.daily-desk .dd-music.is-playing .dd-disc-arm { transform: rotate(-4deg); }
+
+.theme-dark .daily-desk .dd-disc-arm::before { background: #8e8e93; }
+.theme-dark .daily-desk .dd-disc-arm::after { background: linear-gradient(#9a9aa0, #6c6c72); }
+
+/* 右侧：歌名（可编辑）/ 歌手 + 传输键 */
 .daily-desk .dd-music-main {
   flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 8px;
+}
+
+.daily-desk .dd-music-line {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
 }
 
 .daily-desk .dd-music-title {
-  font-size: 15.5px;
-  font-weight: 600;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 19px;
+  font-weight: 700;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+.daily-desk .dd-music-artist {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-size: 13px;
+  color: rgba(60, 60, 67, 0.5);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.theme-dark .daily-desk .dd-music-artist { color: rgba(235, 235, 245, 0.5); }
 
 .daily-desk .dd-music-title,
 .daily-desk .dd-music-artist {
@@ -1106,101 +1163,117 @@ body:not(.disable-callout-styling) .theme-dark .daily-card .callout {
   background: rgba(255, 255, 255, 0.9);
   box-shadow: 0 0 0 2px rgba(165, 205, 255, 0.7);
   overflow: visible;
-  white-space: normal;
+  text-overflow: clip;
+  flex-shrink: 0;
 }
 
 .daily-desk .dd-music-title:empty::before,
 .daily-desk .dd-music-artist.is-empty::before {
   content: attr(data-placeholder);
   color: rgba(60, 60, 67, 0.35);
+  font-weight: 400;
   pointer-events: none;
 }
 
 .theme-dark .daily-desk .dd-music-title:focus,
-.theme-dark .daily-desk .dd-music-artist:focus {
-  background: rgba(50, 50, 54, 0.9);
-}
+.theme-dark .daily-desk .dd-music-artist:focus { background: rgba(50, 50, 54, 0.9); }
 
 .theme-dark .daily-desk .dd-music-title:empty::before,
 .theme-dark .daily-desk .dd-music-artist.is-empty::before { color: rgba(235, 235, 245, 0.35); }
 
-.daily-desk .dd-music-disc:focus-visible { outline: none; box-shadow: 0 0 0 2px rgba(165, 205, 255, 0.7), 0 3px 10px rgba(0, 0, 0, 0.18); }
-
-.daily-desk .dd-music-del {
-  position: absolute;
-  right: 6px;
-  top: 6px;
-  width: 18px;
-  height: 18px;
-  line-height: 16px;
-  text-align: center;
-  border-radius: 50%;
-  color: rgba(60, 60, 67, 0.45);
-  background: rgba(255, 255, 255, 0.7);
-  cursor: pointer;
-  opacity: 0;
-  transition: opacity 0.15s ease;
+/* 传输键：◁ ⏸ ▷，主键是粉色圆钮（呼应心情配色），两侧是灰字小键 */
+.daily-desk .dd-music-ctl {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-.daily-desk .dd-music-item { position: relative; }
-.daily-desk .dd-music-item:hover .dd-music-del { opacity: 1; }
-.theme-dark .daily-desk .dd-music-del { background: rgba(50, 50, 54, 0.85); color: rgba(235, 235, 245, 0.55); }
-
-.daily-desk .dd-music-add { cursor: pointer; user-select: none; opacity: 0.55; }
-.daily-desk .dd-music-add:hover { opacity: 1; }
-
-.daily-desk .dd-music-artist {
-  font-size: 12.5px;
-  color: rgba(60, 60, 67, 0.5);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.theme-dark .daily-desk .dd-music-artist {
-  color: rgba(235, 235, 245, 0.5);
-}
-
-/* 播放键：圆形白底玻璃按钮，和整体圆角风一致 */
-.daily-desk .dd-music-play {
+.daily-desk .dd-music-btn {
   flex: none;
-  width: 36px;
-  height: 36px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.85);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.6);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: transform 0.12s ease, background 0.12s ease;
+  color: rgba(60, 60, 67, 0.7);
+  transition: transform 0.12s ease, background 0.12s ease, color 0.12s ease;
 }
 
-.daily-desk .dd-music-play::after {
-  content: "";
-  width: 0;
-  height: 0;
-  border-style: solid;
-  border-width: 7px 0 7px 11px;
-  border-color: transparent transparent transparent #ff7d92;
-  margin-left: 2px;
+.daily-desk .dd-music-btn svg { width: 20px; height: 20px; fill: currentColor; display: block; }
+
+.daily-desk .dd-music-btn.is-prev:hover,
+.daily-desk .dd-music-btn.is-next:hover {
+  background: rgba(120, 120, 128, 0.12);
+  color: var(--text-normal);
 }
 
-.daily-desk .dd-music-play:hover {
-  transform: scale(1.08);
-  background: #ffffff;
+.daily-desk .dd-music-btn.is-play {
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #ff7d92;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.6);
 }
 
-.daily-desk .dd-music-play.is-deco { cursor: default; }
-.daily-desk .dd-music-play.is-deco:hover { transform: none; background: rgba(255, 255, 255, 0.85); }
+.daily-desk .dd-music-btn.is-play svg { width: 22px; height: 22px; }
 
-.theme-dark .daily-desk .dd-music-play {
+.daily-desk .dd-music-btn.is-play:hover { transform: scale(1.08); background: #ffffff; }
+
+.daily-desk .dd-music-btn.is-off {
+  opacity: 0.35;
+  cursor: default;
+  pointer-events: none;
+}
+
+.theme-dark .daily-desk .dd-music-btn { color: rgba(235, 235, 245, 0.7); }
+.theme-dark .daily-desk .dd-music-btn.is-prev:hover,
+.theme-dark .daily-desk .dd-music-btn.is-next:hover { background: rgba(235, 235, 245, 0.1); }
+
+.theme-dark .daily-desk .dd-music-btn.is-play {
   background: rgba(50, 50, 54, 0.9);
+  color: #ff8ba0;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
 }
 
-.theme-dark .daily-desk .dd-music-play::after { border-left-color: #ff8ba0; }
-.theme-dark .dd-music-play.is-deco:hover { background: rgba(50, 50, 54, 0.9); }
+.theme-dark .daily-desk .dd-music-btn.is-play:hover { background: rgba(60, 60, 64, 0.95); }
+
+.daily-desk .dd-music-count {
+  margin-left: 2px;
+  font-size: 12px;
+  color: rgba(60, 60, 67, 0.4);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.theme-dark .daily-desk .dd-music-count { color: rgba(235, 235, 245, 0.4); }
+
+/* ＋ / × 小键：hover 卡片才显形 */
+.daily-desk .dd-music-mini {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  line-height: 20px;
+  text-align: center;
+  border-radius: 50%;
+  font-size: 14px;
+  color: rgba(60, 60, 67, 0.5);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, background 0.15s ease;
+  user-select: none;
+}
+
+.daily-desk .dd-music-mini.is-add { margin-left: auto; }
+.daily-desk .dd-music:hover .dd-music-mini { opacity: 1; }
+.daily-desk .dd-music-mini:hover { background: rgba(120, 120, 128, 0.12); color: var(--text-normal); }
+.daily-desk .dd-music-mini.is-del:hover { background: rgba(255, 125, 146, 0.16); color: #e0526b; }
+.daily-desk .dd-music-mini.is-off { display: none; }
+
+.theme-dark .daily-desk .dd-music-mini { color: rgba(235, 235, 245, 0.55); }
+.theme-dark .daily-desk .dd-music-mini:hover { background: rgba(235, 235, 245, 0.12); }
+
 
 /* 中等宽度：日程仍窄条，积累缩到第二列；左列更窄时 hero 允许换行 */
 @media (max-width: 1380px) and (min-width: 1151px) {
@@ -1209,7 +1282,7 @@ body:not(.disable-callout-styling) .theme-dark .daily-card .callout {
   }
   .daily-desk .dd-meters { gap: 16px; }
   .daily-desk .dd-hero { flex-wrap: wrap; row-gap: 8px; }
-  .daily-desk .dd-disc { width: 48px; height: 48px; }
+  .daily-desk .dd-disc-wrap { width: 76px; height: 76px; }
 }
 
 /* 中列输入框占位提示别撑破窄条 */
@@ -1237,12 +1310,13 @@ body:not(.disable-callout-styling) .theme-dark .daily-card .callout {
     grid-template-rows: auto;
   }
 
-  .daily-desk .dd-hero { grid-column: 1; grid-row: auto; }
-  .daily-desk .dd-dream { grid-column: 1; grid-row: auto; min-height: 220px; }
-  .daily-desk .dd-essay { grid-column: 1; grid-row: auto; min-height: 280px; }
-  .daily-desk .dd-spark { grid-column: 1; grid-row: auto; min-height: 340px; }
-  .daily-desk .dd-music { grid-column: 1; grid-row: auto; min-height: 200px; }
-  .daily-desk .dd-sched { grid-column: 1; grid-row: auto; min-height: 300px; }
+  /* 单列时按桌面顺序排：Hero → 随笔 → 梦 → 每日积累 → 歌曲 → 日程 */
+  .daily-desk .dd-hero { grid-column: 1; grid-row: auto; order: 1; }
+  .daily-desk .dd-essay { grid-column: 1; grid-row: auto; min-height: 280px; order: 2; }
+  .daily-desk .dd-dream { grid-column: 1; grid-row: auto; min-height: 220px; order: 3; }
+  .daily-desk .dd-spark { grid-column: 1; grid-row: auto; min-height: 340px; order: 4; }
+  .daily-desk .dd-music { grid-column: 1; grid-row: auto; order: 5; }
+  .daily-desk .dd-sched { grid-column: 1; grid-row: auto; min-height: 300px; order: 6; }
 }
 
 /* 解除 Obsidian 可读行宽限宽（桌面要铺满窗格；wide 模式下 fixed 定位本就不受影响） */
