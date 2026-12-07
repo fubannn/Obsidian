@@ -10,45 +10,18 @@
           {
             "id": "e7a7b303c61786dc",
             "type": "leaf",
-            "pinned": true,
             "state": {
               "type": "markdown",
               "state": {
                 "file": "Home.md",
-                "mode": "preview",
+                "mode": "source",
                 "source": false
               },
-              "pinned": true,
               "icon": "lucide-file",
               "title": "Home"
             }
-          },
-          {
-            "id": "5e50e8631cf8a926",
-            "type": "leaf",
-            "state": {
-              "type": "full-calendar-view",
-              "state": {},
-              "icon": "calendar-glyph",
-              "title": "Calendar"
-            }
-          },
-          {
-            "id": "75be8cb135789a53",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "01_Diary/2026-12-06.md",
-                "mode": "preview",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "2026-12-06"
-            }
           }
-        ],
-        "currentTab": 2
+        ]
       }
     ],
     "direction": "vertical"
@@ -244,8 +217,10 @@
       "full-calendar-remastered:Open calendar agent": false
     }
   },
-  "active": "75be8cb135789a53",
+  "active": "e7a7b303c61786dc",
   "lastOpenFiles": [
+    "01_Diary/2026-12-06.md",
+    "Home.md",
     "98_Templates/Daily-Note.md.tmp.45608.a5c556945ff8",
     "98_Templates/Daily-Note.md.tmp.45608.993fecaf28cf",
     "98_Templates/Daily-Note.md.tmp.45608.e87a3c947b13",
@@ -253,9 +228,7 @@
     "01_Diary/2026-12-06.md.tmp.45608.15f9ac703cde",
     "98_Templates/Daily-Note.md.tmp.45608.3e7749544e2c",
     "01_Diary/2026-12-05.md",
-    "01_Diary/2026-12-06.md",
     "98_Templates/Daily-Note.md.tmp.45608.681377b78be1",
-    "Home.md",
     "05_Calendar/Exams/2026-12-13 自动化概论.md",
     "01_Diary/2026-12-04.md",
     "01_Diary/2026-11-30.md",
@@ -283,7 +256,6 @@
     "98_Templates/Daily-Note.md.tmp.34116.71660ff7db9b",
     "98_Templates/Daily-Note.md.tmp.34116.c092ef8ca64c",
     "98_Templates/Daily-Note.md.tmp.34116.457d4f626daf",
-    "98_Templates/Daily-Note.md.tmp.34116.f415a4a73048",
     "Pasted image 20261118170053.png",
     "未命名.canvas"
   ]
