@@ -20,6 +20,16 @@
               "icon": "lucide-file",
               "title": "Home"
             }
+          },
+          {
+            "id": "35c67ec03fb93fce",
+            "type": "leaf",
+            "state": {
+              "type": "full-calendar-view",
+              "state": {},
+              "icon": "calendar-glyph",
+              "title": "Calendar"
+            }
           }
         ]
       }
@@ -219,6 +229,8 @@
   },
   "active": "e7a7b303c61786dc",
   "lastOpenFiles": [
+    "05_Calendar/Assignments/2026-12-09 复变函数作业.md",
+    "05_Calendar/Assignments/2027-01-03 数据结构编程作业.md",
     "01_Diary/2026-12-07.md",
     "Home.md",
     "01_Diary/2026-12-06.md",
@@ -253,7 +265,6 @@
     "01_Diary/2026-11-24.md",
     "05_Calendar/Assignments/2026-12-25 C++课程设计.md",
     "01_Diary/2026-12-26.md",
-    "02_Courses/大学物理/作业/第21章作业解答.md",
     "99_Attachments/spark-20261204-101217.png",
     "99_Attachments/spark-20261203-223215.jpg",
     "Pasted image 20261118170053.png",
