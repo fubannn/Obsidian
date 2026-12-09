@@ -10,18 +10,45 @@
           {
             "id": "e7a7b303c61786dc",
             "type": "leaf",
+            "pinned": true,
             "state": {
               "type": "markdown",
               "state": {
                 "file": "Home.md",
+                "mode": "preview",
+                "source": false
+              },
+              "pinned": true,
+              "icon": "lucide-file",
+              "title": "Home"
+            }
+          },
+          {
+            "id": "8aa2929c3126760a",
+            "type": "leaf",
+            "state": {
+              "type": "full-calendar-view",
+              "state": {},
+              "icon": "calendar-glyph",
+              "title": "Calendar"
+            }
+          },
+          {
+            "id": "bcdf05018a6d1c4e",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "02_Courses/电路/四种电路分析方法.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Home"
+              "title": "四种电路分析方法"
             }
           }
-        ]
+        ],
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -217,10 +244,14 @@
       "full-calendar-remastered:Open calendar agent": false
     }
   },
-  "active": "e7a7b303c61786dc",
+  "active": "bcdf05018a6d1c4e",
   "lastOpenFiles": [
-    "01_Diary/2026-12-08.md",
     "Home.md",
+    "02_Courses/电路/四种电路分析方法.md",
+    "02_Courses/电路/未确认 766093.crdownload",
+    "02_Courses/电路",
+    "02_Courses/新建文件夹",
+    "01_Diary/2026-12-08.md",
     "05_Calendar/Assignments/2026-12-09 复变函数作业.md",
     "05_Calendar/Assignments/2027-01-03 数据结构编程作业.md",
     "01_Diary/2026-12-07.md",
@@ -234,9 +265,6 @@
     "98_Templates/Daily-Note.md.tmp.48068.cbeb60dc188d",
     "98_Templates/Daily-Note.md.tmp.48068.7a61978808cd",
     "98_Templates/Daily-Note.md.tmp.48068.fa8823a7ff76",
-    "98_Templates/Daily-Note.md.tmp.48068.706f2201ea0e",
-    "98_Templates/Daily-Note.md.tmp.48068.1e6a639624f5",
-    "98_Templates/Daily-Note.md.tmp.48068.85dae886a3e4",
     "05_Calendar/Assignments/2026-12-07 爱洒羊城论文.md",
     "05_Calendar/Exams/2026-12-13 自动化概论.md",
     "01_Diary/2026-11-30.md",
@@ -254,7 +282,6 @@
     "01_Diary/2026-11-23.md",
     "01_Diary/2026-11-24.md",
     "05_Calendar/Assignments/2026-12-25 C++课程设计.md",
-    "01_Diary/2026-12-26.md",
     "99_Attachments/spark-20261204-101217.png",
     "99_Attachments/spark-20261203-223215.jpg",
     "Pasted image 20261118170053.png",
