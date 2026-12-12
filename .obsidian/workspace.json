@@ -10,18 +10,31 @@
           {
             "id": "e7a7b303c61786dc",
             "type": "leaf",
+            "pinned": true,
             "state": {
               "type": "markdown",
               "state": {
                 "file": "Home.md",
-                "mode": "source",
+                "mode": "preview",
                 "source": false
               },
+              "pinned": true,
               "icon": "lucide-file",
               "title": "Home"
             }
+          },
+          {
+            "id": "f6e79ce5a3e85736",
+            "type": "leaf",
+            "state": {
+              "type": "full-calendar-view",
+              "state": {},
+              "icon": "calendar-glyph",
+              "title": "Calendar"
+            }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -217,8 +230,9 @@
       "full-calendar-remastered:Open calendar agent": false
     }
   },
-  "active": "e7a7b303c61786dc",
+  "active": "f6e79ce5a3e85736",
   "lastOpenFiles": [
+    "05_Calendar/Assignments/2026-12-11 大物作业.md",
     "Home.md",
     "02_Courses/计算机网络/复习资料/计算机网络期末复习资料.md",
     "02_Courses/计算机网络/复习资料/计算机网络期末复习资料.pdf",
