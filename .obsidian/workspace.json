@@ -10,47 +10,18 @@
           {
             "id": "e7a7b303c61786dc",
             "type": "leaf",
-            "pinned": true,
             "state": {
               "type": "markdown",
               "state": {
                 "file": "Home.md",
-                "mode": "preview",
+                "mode": "source",
                 "source": false
               },
-              "pinned": true,
               "icon": "lucide-file",
               "title": "Home"
             }
-          },
-          {
-            "id": "0e234c86e89f5893",
-            "type": "leaf",
-            "state": {
-              "type": "full-calendar-view",
-              "state": {},
-              "icon": "calendar-glyph",
-              "title": "Calendar"
-            }
-          },
-          {
-            "id": "407898bb7ead46c5",
-            "type": "leaf",
-            "state": {
-              "type": "pdf",
-              "state": {
-                "file": "02_Courses/电路/电路II期末复习手册-图解返回版.pdf",
-                "page": 1,
-                "left": -9,
-                "top": 842,
-                "zoom": 1.7374176857949202
-              },
-              "icon": "lucide-file-text",
-              "title": "电路II期末复习手册-图解返回版"
-            }
           }
-        ],
-        "currentTab": 2
+        ]
       }
     ],
     "direction": "vertical"
@@ -249,7 +220,7 @@
       "pdf-plus:PDF++: Toggle auto-paste": false
     }
   },
-  "active": "407898bb7ead46c5",
+  "active": "e7a7b303c61786dc",
   "lastOpenFiles": [
     "Home.md",
     "02_Courses/电路/电路II期末复习手册-图解返回版.pdf",
