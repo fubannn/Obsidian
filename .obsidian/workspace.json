@@ -10,35 +10,18 @@
           {
             "id": "e7a7b303c61786dc",
             "type": "leaf",
-            "pinned": true,
             "state": {
               "type": "markdown",
               "state": {
                 "file": "Home.md",
-                "mode": "preview",
-                "source": false
-              },
-              "pinned": true,
-              "icon": "lucide-file",
-              "title": "Home"
-            }
-          },
-          {
-            "id": "d3580cae738c6d66",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "02_Courses/计算机网络/复习资料/索引.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "索引"
+              "title": "Home"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -237,10 +220,10 @@
       "pdf-plus:PDF++: Toggle auto-paste": false
     }
   },
-  "active": "d3580cae738c6d66",
+  "active": "e7a7b303c61786dc",
   "lastOpenFiles": [
-    "Home.md",
     "02_Courses/计算机网络/复习资料/索引.md",
+    "Home.md",
     "02_Courses/电路/电路II期末复习手册-图解返回版.pdf",
     "02_Courses/计算机网络/复习资料/计算机网络期末复习资料.pdf",
     "02_Courses/计算机网络/复习资料/计算机网络期末复习资料.md",
