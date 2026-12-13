@@ -24,7 +24,7 @@
             }
           },
           {
-            "id": "f6e79ce5a3e85736",
+            "id": "0e234c86e89f5893",
             "type": "leaf",
             "state": {
               "type": "full-calendar-view",
@@ -32,9 +32,25 @@
               "icon": "calendar-glyph",
               "title": "Calendar"
             }
+          },
+          {
+            "id": "407898bb7ead46c5",
+            "type": "leaf",
+            "state": {
+              "type": "pdf",
+              "state": {
+                "file": "02_Courses/电路/电路II期末复习手册-图解返回版.pdf",
+                "page": 1,
+                "left": -9,
+                "top": 842,
+                "zoom": 1.7374176857949202
+              },
+              "icon": "lucide-file-text",
+              "title": "电路II期末复习手册-图解返回版"
+            }
           }
         ],
-        "currentTab": 1
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -227,22 +243,26 @@
       "bases:新建数据库": false,
       "templater-obsidian:Templater": false,
       "workspaces:管理工作区布局": false,
-      "full-calendar-remastered:Open calendar agent": false
+      "full-calendar-remastered:Open calendar agent": false,
+      "pdf-plus:PDF++: Toggle auto-copy": false,
+      "pdf-plus:PDF++: Toggle auto-focus": false,
+      "pdf-plus:PDF++: Toggle auto-paste": false
     }
   },
-  "active": "f6e79ce5a3e85736",
+  "active": "407898bb7ead46c5",
   "lastOpenFiles": [
+    "Home.md",
+    "02_Courses/电路/电路II期末复习手册-图解返回版.pdf",
+    "02_Courses/计算机网络/复习资料/计算机网络期末复习资料.pdf",
+    "02_Courses/计算机网络/复习资料/计算机网络期末复习资料.md",
+    "02_Courses/计算机网络/复习资料/计网-ARP与ICMP抓包.png",
+    "02_Courses/计算机网络/复习资料/计网-Dijkstra拓扑与最短路径树.png",
+    "02_Courses/计算机网络/复习资料/计网-TCP三次握手与数据确认.png",
     "02_Courses/电路/复习资料/电路Ⅱ期末复习讲义.pdf",
     "02_Courses/电路/四种电路分析方法.md",
-    "Home.md",
     "02_Courses/电路/复习资料",
     "02_Courses/电路/新建文件夹",
     "05_Calendar/Assignments/2026-12-11 大物作业.md",
-    "02_Courses/计算机网络/复习资料/计算机网络期末复习资料.md",
-    "02_Courses/计算机网络/复习资料/计算机网络期末复习资料.pdf",
-    "02_Courses/计算机网络/复习资料/计网-TCP三次握手与数据确认.png",
-    "02_Courses/计算机网络/复习资料/计网-Dijkstra拓扑与最短路径树.png",
-    "02_Courses/计算机网络/复习资料/计网-ARP与ICMP抓包.png",
     "02_Courses/计算机网络/计算机网络期末复习资料-Obsidian/计算机网络期末复习资料/计网-TCP三次握手与数据确认.png",
     "02_Courses/计算机网络/计算机网络期末复习资料-Obsidian/计算机网络期末复习资料/计网-Dijkstra拓扑与最短路径树.png",
     "02_Courses/计算机网络/计算机网络期末复习资料-Obsidian/计算机网络期末复习资料/计网-ARP与ICMP抓包.png",
@@ -257,7 +277,6 @@
     "01_Diary/2026-12-09.md",
     "01_Diary/2026-12-10.md",
     "01_Diary/2026-12-08.md",
-    "02_Courses/复变函数/作业/第10次作业.pdf",
     "05_Calendar/Assignments/2026-12-09 复变函数作业.md",
     "05_Calendar/Assignments/2027-01-03 数据结构编程作业.md",
     "01_Diary/2026-12-07.md",
