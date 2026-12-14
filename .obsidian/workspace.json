@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Home.md",
+                "file": "02_Courses/计算机网络/复习资料/索引.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Home"
+              "title": "索引"
             }
           }
         ]
@@ -222,10 +222,10 @@
   },
   "active": "e7a7b303c61786dc",
   "lastOpenFiles": [
-    "02_Courses/计算机网络/复习资料/索引.md",
-    "Home.md",
-    "02_Courses/电路/电路II期末复习手册-图解返回版.pdf",
     "02_Courses/计算机网络/复习资料/计算机网络期末复习资料.pdf",
+    "Home.md",
+    "02_Courses/计算机网络/复习资料/索引.md",
+    "02_Courses/电路/电路II期末复习手册-图解返回版.pdf",
     "02_Courses/计算机网络/复习资料/计算机网络期末复习资料.md",
     "02_Courses/计算机网络/复习资料/计网-ARP与ICMP抓包.png",
     "02_Courses/计算机网络/复习资料/计网-Dijkstra拓扑与最短路径树.png",
@@ -263,7 +263,6 @@
     "01_Diary/2026-11-27.md",
     "01_Diary/2026-11-26.md",
     "05_Calendar/Assignments/2026-12-13 电路作业.md",
-    "05_Calendar/Assignments/2026-12-06 电路作业.md",
     "99_Attachments/spark-20261204-101217.png",
     "99_Attachments/spark-20261203-223215.jpg",
     "Pasted image 20261118170053.png",
