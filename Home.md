@@ -77,6 +77,8 @@ for (const p of dv.pages('"05_Calendar"')) {
   const end = timed ? (withTime(endDay, endTime || startTime) || endDay.endOf("day")) : endDay.endOf("day");
 
   const doneVal = p.completed;
+  // FCR 只在 completed 字段存在且非空时给单次事件画勾选框；`completed:`（空值）或没有这个字段 = 普通日程，不是任务
+  const isTask = doneVal !== undefined && doneVal !== null;
   const done = !!doneVal && doneVal !== "false";
   const doneAt = done ? toLS(doneVal) : null;
 
@@ -92,6 +94,7 @@ for (const p of dv.pages('"05_Calendar"')) {
     startTime,
     endTime,
     timeText: !timed ? "全天" : (endTime ? `${startTime} – ${endTime}` : startTime),
+    isTask,
     done,
     doneAt,
   });
@@ -111,7 +114,8 @@ const onTime = onTimeCand.filter((e) => e.doneAt <= e.deadline).length;
 const onTimeRate = onTimeCand.length ? Math.round((onTime / onTimeCand.length) * 100) : null;
 
 const horizonEnd = today.plus({ days: 7 }).endOf("day");
-const overdue = events.filter((e) => !e.done && e.end < today).sort((a, b) => a.start - b.start);
+// 逾期只算任务：非任务日程（考试、课程这类没有勾选框的）过去了就翻篇，不该一直挂在"逾期"里
+const overdue = events.filter((e) => e.isTask && !e.done && e.end < today).sort((a, b) => a.start - b.start);
 const upcoming = events.filter((e) => !e.done && e.start <= horizonEnd && e.end >= today).sort((a, b) => a.start - b.start);
 
 // 连续写日记天数
