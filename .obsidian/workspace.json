@@ -142,7 +142,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Home.md",
+                "file": "02_Courses/数据结构/易错点.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -233,13 +233,11 @@
               "title": "日历"
             }
           }
-        ],
-        "currentTab": 5
+        ]
       }
     ],
     "direction": "horizontal",
-    "width": 265.1666259765625,
-    "collapsed": true
+    "width": 265.1666259765625
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -263,7 +261,7 @@
       "pdf-plus:PDF++: Toggle auto-paste": false
     }
   },
-  "active": "a40bf5757d97c2fc",
+  "active": "e1b53fb6ec4a9890",
   "lastOpenFiles": [
     "Home.md",
     "02_Courses/数据结构/易错点.md",
