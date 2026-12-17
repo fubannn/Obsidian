@@ -24,7 +24,7 @@
             }
           },
           {
-            "id": "19ac8098604cc6f6",
+            "id": "1fde9a11d7f7b280",
             "type": "leaf",
             "state": {
               "type": "full-calendar-view",
@@ -34,37 +34,21 @@
             }
           },
           {
-            "id": "bb242d4751ad950d",
-            "type": "leaf",
-            "state": {
-              "type": "pdf",
-              "state": {
-                "file": "02_Courses/电路/电路II期末复习手册-图解返回版.pdf",
-                "page": 2,
-                "left": -9,
-                "top": 796,
-                "zoom": 1.7374176857949202
-              },
-              "icon": "lucide-file-text",
-              "title": "电路II期末复习手册-图解返回版"
-            }
-          },
-          {
-            "id": "a40bf5757d97c2fc",
+            "id": "edc1973f207816b6",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "02_Courses/数据结构/易错点.md",
-                "mode": "source",
+                "file": "01_Diary/2026-12-16.md",
+                "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "易错点"
+              "title": "2026-12-16"
             }
           }
         ],
-        "currentTab": 3
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -142,7 +126,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "02_Courses/数据结构/易错点.md",
+                "file": "01_Diary/2026-12-16.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -237,7 +221,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 265.1666259765625
+    "width": 265.1666259765625,
+    "collapsed": true
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -261,7 +246,7 @@
       "pdf-plus:PDF++: Toggle auto-paste": false
     }
   },
-  "active": "e1b53fb6ec4a9890",
+  "active": "edc1973f207816b6",
   "lastOpenFiles": [
     "Home.md",
     "02_Courses/数据结构/易错点.md",
