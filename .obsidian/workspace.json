@@ -20,8 +20,25 @@
               "icon": "lucide-file",
               "title": "易错点"
             }
+          },
+          {
+            "id": "b0543cc6ad108bda",
+            "type": "leaf",
+            "pinned": true,
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Home.md",
+                "mode": "preview",
+                "source": false
+              },
+              "pinned": true,
+              "icon": "lucide-file",
+              "title": "Home"
+            }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -99,7 +116,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "02_Courses/数据结构/易错点.md",
+                "file": "Home.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -194,7 +211,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 265.1666259765625
+    "width": 265.1666259765625,
+    "collapsed": true
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -218,14 +236,14 @@
       "pdf-plus:PDF++: Toggle auto-paste": false
     }
   },
-  "active": "2597fffc0531f179",
+  "active": "b0543cc6ad108bda",
   "lastOpenFiles": [
+    "02_Courses/数据结构/易错点.md",
     "01_Diary/26/11/2026-11-22.md",
     "01_Diary/2026-12-18.md",
     "01_Diary/26/11",
     "01_Diary/26",
     "Home.md",
-    "02_Courses/数据结构/易错点.md",
     "01_Diary/2026-12-17.md",
     "05_Calendar/Assignments/2026-12-18 大物作业.md",
     "01_Diary/2026-12-16.md",
