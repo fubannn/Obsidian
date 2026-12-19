@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Home.md",
+                "file": "02_Courses/数据结构/易错点.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Home"
+              "title": "易错点"
             }
           }
         ]
@@ -99,7 +99,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Home.md",
+                "file": "02_Courses/数据结构/易错点.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -194,8 +194,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 265.1666259765625,
-    "collapsed": true
+    "width": 265.1666259765625
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -221,10 +220,10 @@
   },
   "active": "e7a7b303c61786dc",
   "lastOpenFiles": [
+    "Home.md",
     "02_Courses/大学物理/作业/第23章作业解答.md",
     "01_Diary/2026-12-18.md",
     "01_Diary/2026-11-29.md",
-    "Home.md",
     "02_Courses/数据结构/易错点.md",
     "05_Calendar/Assignments/2026-12-13 电路作业.md",
     "01_Diary/26/11/2026-11-22.md",
