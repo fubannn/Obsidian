@@ -39,16 +39,16 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "01_Diary/2026-12-22.md",
+                "file": "01_Diary/2026-12-23.md",
                 "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "2026-12-22"
+              "title": "2026-12-23"
             }
           }
         ],
-        "currentTab": 2
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -246,12 +246,13 @@
       "pdf-plus:PDF++: Toggle auto-paste": false
     }
   },
-  "active": "828776067b1dfdf0",
+  "active": "3acc4513260b17f9",
   "lastOpenFiles": [
+    "05_Calendar/Life/2026-12-23 取身份证.md",
     "01_Diary/2026-12-23.md",
+    "01_Diary/2026-12-22.md",
     "Home.md",
     "02_Courses/复变函数/作业/积分变换第十二次作业.md",
-    "01_Diary/2026-12-22.md",
     "01_Diary/2026-12-21.md",
     "01_Diary/2026-12-20.md",
     "05_Calendar/Assignments/2026-12-27 电路作业.md",
@@ -277,7 +278,6 @@
     "01_Diary/2026-12-15.md",
     "01_Diary/2026-12-12.md",
     "01_Diary/2026-12-13.md",
-    "01_Diary/2026-12-11.md",
     "Home.md.tmp.12252.b78dba234f25",
     "Home.md.tmp.12252.db5b8e5d73e9",
     "Home.md.tmp.12252.dc15e178bd18",
