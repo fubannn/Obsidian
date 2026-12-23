@@ -10,47 +10,34 @@
           {
             "id": "e7a7b303c61786dc",
             "type": "leaf",
-            "pinned": true,
             "state": {
               "type": "markdown",
               "state": {
                 "file": "Home.md",
                 "mode": "preview",
-                "source": false
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
-              "pinned": true,
               "icon": "lucide-file",
               "title": "Home"
             }
           },
           {
-            "id": "3acc4513260b17f9",
+            "id": "83cff205a9b48589",
             "type": "leaf",
             "state": {
-              "type": "full-calendar-view",
-              "state": {},
-              "icon": "calendar-glyph",
-              "title": "Calendar"
-            }
-          },
-          {
-            "id": "828776067b1dfdf0",
-            "type": "leaf",
-            "state": {
-              "type": "pdf",
+              "type": "release-notes",
               "state": {
-                "file": "02_Courses/电路/复习资料/电路II期末复习手册-兼容版 1.pdf",
-                "page": 1,
-                "left": -9,
-                "top": 842,
-                "zoom": 1.7374176857949202
+                "currentVersion": "1.16.2"
               },
-              "icon": "lucide-file-text",
-              "title": "电路II期末复习手册-兼容版 1"
+              "icon": "lucide-book-up",
+              "title": "版本说明 1.16.2"
             }
           }
         ],
-        "currentTab": 2
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -248,15 +235,15 @@
       "pdf-plus:PDF++: Toggle auto-paste": false
     }
   },
-  "active": "828776067b1dfdf0",
+  "active": "83cff205a9b48589",
   "lastOpenFiles": [
+    "Home.md",
+    "01_Diary/2026-12-23.md",
+    "02_Courses/电路/复习资料/电路II期末复习手册-兼容版 1.pdf",
     "02_Courses/电路/复习资料/电路II期末复习手册-兼容版.pdf",
     "02_Courses/电路/复习资料/电路Ⅱ期末复习讲义.pdf",
-    "02_Courses/电路/复习资料/电路II期末复习手册-兼容版 1.pdf",
     "02_Courses/电路/电路II期末复习手册-图解返回版.pdf",
-    "Home.md",
     "05_Calendar/Life/2026-12-23 取身份证.md",
-    "01_Diary/2026-12-23.md",
     "01_Diary/2026-12-22.md",
     "02_Courses/复变函数/作业/积分变换第十二次作业.md",
     "01_Diary/2026-12-21.md",
@@ -285,7 +272,6 @@
     "Home.md.tmp.12252.b78dba234f25",
     "Home.md.tmp.12252.db5b8e5d73e9",
     "Home.md.tmp.12252.dc15e178bd18",
-    "02_Courses/计算机网络/复习资料/计算机网络期末复习资料.pdf",
     "02_Courses/计算机网络/复习资料/计网-ARP与ICMP抓包.png",
     "02_Courses/计算机网络/复习资料/计网-Dijkstra拓扑与最短路径树.png",
     "02_Courses/计算机网络/复习资料/计网-TCP三次握手与数据确认.png",
