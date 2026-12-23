@@ -37,18 +37,20 @@
             "id": "828776067b1dfdf0",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "pdf",
               "state": {
-                "file": "01_Diary/2026-12-23.md",
-                "mode": "preview",
-                "source": false
+                "file": "02_Courses/电路/复习资料/电路II期末复习手册-兼容版 1.pdf",
+                "page": 1,
+                "left": -9,
+                "top": 842,
+                "zoom": 1.7374176857949202
               },
-              "icon": "lucide-file",
-              "title": "2026-12-23"
+              "icon": "lucide-file-text",
+              "title": "电路II期末复习手册-兼容版 1"
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -246,12 +248,16 @@
       "pdf-plus:PDF++: Toggle auto-paste": false
     }
   },
-  "active": "3acc4513260b17f9",
+  "active": "828776067b1dfdf0",
   "lastOpenFiles": [
+    "02_Courses/电路/复习资料/电路II期末复习手册-兼容版.pdf",
+    "02_Courses/电路/复习资料/电路Ⅱ期末复习讲义.pdf",
+    "02_Courses/电路/复习资料/电路II期末复习手册-兼容版 1.pdf",
+    "02_Courses/电路/电路II期末复习手册-图解返回版.pdf",
+    "Home.md",
     "05_Calendar/Life/2026-12-23 取身份证.md",
     "01_Diary/2026-12-23.md",
     "01_Diary/2026-12-22.md",
-    "Home.md",
     "02_Courses/复变函数/作业/积分变换第十二次作业.md",
     "01_Diary/2026-12-21.md",
     "01_Diary/2026-12-20.md",
@@ -273,11 +279,9 @@
     "05_Calendar/Assignments/2026-12-18 大物作业.md",
     "01_Diary/2026-12-16.md",
     "02_Courses/数据结构",
-    "02_Courses/电路/电路II期末复习手册-图解返回版.pdf",
     "01_Diary/2026-12-14.md",
     "01_Diary/2026-12-15.md",
     "01_Diary/2026-12-12.md",
-    "01_Diary/2026-12-13.md",
     "Home.md.tmp.12252.b78dba234f25",
     "Home.md.tmp.12252.db5b8e5d73e9",
     "Home.md.tmp.12252.dc15e178bd18",
@@ -285,8 +289,6 @@
     "02_Courses/计算机网络/复习资料/计网-ARP与ICMP抓包.png",
     "02_Courses/计算机网络/复习资料/计网-Dijkstra拓扑与最短路径树.png",
     "02_Courses/计算机网络/复习资料/计网-TCP三次握手与数据确认.png",
-    "02_Courses/电路/复习资料/电路Ⅱ期末复习讲义.pdf",
-    "02_Courses/电路/复习资料",
     "02_Courses/计算机网络/计算机网络期末复习资料-Obsidian/计算机网络期末复习资料/计网-TCP三次握手与数据确认.png",
     "02_Courses/计算机网络/计算机网络期末复习资料-Obsidian/计算机网络期末复习资料/计网-Dijkstra拓扑与最短路径树.png",
     "02_Courses/计算机网络/计算机网络期末复习资料-Obsidian/计算机网络期末复习资料/计网-ARP与ICMP抓包.png",
