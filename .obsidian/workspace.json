@@ -14,7 +14,7 @@
               "type": "markdown",
               "state": {
                 "file": "Home.md",
-                "mode": "preview",
+                "mode": "source",
                 "source": false,
                 "backlinks": null,
                 "propertiesDisplay": null,
@@ -23,21 +23,8 @@
               "icon": "lucide-file",
               "title": "Home"
             }
-          },
-          {
-            "id": "83cff205a9b48589",
-            "type": "leaf",
-            "state": {
-              "type": "release-notes",
-              "state": {
-                "currentVersion": "1.16.2"
-              },
-              "icon": "lucide-book-up",
-              "title": "版本说明 1.16.2"
-            }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -235,11 +222,11 @@
       "pdf-plus:PDF++: Toggle auto-paste": false
     }
   },
-  "active": "83cff205a9b48589",
+  "active": "e7a7b303c61786dc",
   "lastOpenFiles": [
+    "02_Courses/电路/复习资料/电路II期末复习手册-兼容版 1.pdf",
     "Home.md",
     "01_Diary/2026-12-23.md",
-    "02_Courses/电路/复习资料/电路II期末复习手册-兼容版 1.pdf",
     "02_Courses/电路/复习资料/电路II期末复习手册-兼容版.pdf",
     "02_Courses/电路/复习资料/电路Ⅱ期末复习讲义.pdf",
     "02_Courses/电路/电路II期末复习手册-图解返回版.pdf",
