@@ -150,10 +150,10 @@
   },
   "milestones": {
     "counters": {
-      "created.total": 20,
-      "created.local": 20,
+      "created.total": 21,
+      "created.local": 21,
       "meta.firstActionAt": 1794997037394,
-      "meta.lastActionAt": 1798028309753,
+      "meta.lastActionAt": 1798192888861,
       "day.action.2026-11-18": 4,
       "day.created.2026-11-18": 2,
       "deleted.total": 1,
@@ -188,7 +188,9 @@
       "day.created.2026-12-17": 1,
       "day.action.2026-12-18": 1,
       "day.action.2026-12-23": 2,
-      "day.created.2026-12-23": 1
+      "day.created.2026-12-23": 1,
+      "day.action.2026-12-25": 1,
+      "day.created.2026-12-25": 1
     },
     "unlockedAt": {},
     "shown": {}
