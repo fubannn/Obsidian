@@ -14,7 +14,7 @@
               "type": "markdown",
               "state": {
                 "file": "Home.md",
-                "mode": "preview",
+                "mode": "source",
                 "source": false,
                 "backlinks": null,
                 "propertiesDisplay": null,
@@ -23,53 +23,8 @@
               "icon": "lucide-file",
               "title": "Home"
             }
-          },
-          {
-            "id": "8a4d91f5aaf341f7",
-            "type": "leaf",
-            "state": {
-              "type": "full-calendar-view",
-              "state": {},
-              "icon": "calendar-glyph",
-              "title": "Calendar"
-            }
-          },
-          {
-            "id": "b405ca331c908e69",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "01_Diary/2026-12-24.md",
-                "mode": "preview",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "2026-12-24"
-            }
-          },
-          {
-            "id": "6d1c856a478155a7",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "01_Diary/2026-12-25.md",
-                "mode": "preview",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "2026-12-25"
-            }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "vertical"
@@ -267,10 +222,10 @@
       "pdf-plus:PDF++: Toggle auto-paste": false
     }
   },
-  "active": "6d1c856a478155a7",
+  "active": "e7a7b303c61786dc",
   "lastOpenFiles": [
-    "01_Diary/2026-12-24.md",
     "01_Diary/2026-12-25.md",
+    "01_Diary/2026-12-24.md",
     "Home.md",
     "05_Calendar/Assignments/2026-12-25 C++课程设计.md",
     "02_Courses/电路/复习资料/电路II期末复习手册-兼容版 1.pdf",
